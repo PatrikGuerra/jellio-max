@@ -120,7 +120,13 @@ public class AddonController : ControllerBase
             Poster = $"{baseUrl}/Items/{dto.Id}/Images/Primary",
             PosterShape = "poster",
             Genres = dto.Genres,
-            Description = dto.Overview,
+            Description = PlainText.FromHtml(dto.Overview),
+            Logo = dto.ImageTags.ContainsKey(ImageType.Logo)
+                ? $"{baseUrl}/Items/{dto.Id}/Images/Logo"
+                : null,
+            Background = dto.BackdropImageTags.Length != 0
+                ? $"{baseUrl}/Items/{dto.Id}/Images/Backdrop/0"
+                : null,
             ImdbRating = dto.CommunityRating?.ToString("F1", CultureInfo.InvariantCulture),
             ReleaseInfo = releaseInfo,
         };
@@ -130,13 +136,6 @@ public class AddonController : ControllerBase
             meta.Runtime =
                 dto.RunTimeTicks.HasValue && dto.RunTimeTicks.Value != 0
                     ? $"{dto.RunTimeTicks.Value / 600000000} min"
-                    : null;
-            meta.Logo = dto.ImageTags.ContainsKey(ImageType.Logo)
-                ? $"{baseUrl}/Items/{dto.Id}/Images/Logo"
-                : null;
-            meta.Background =
-                dto.BackdropImageTags.Length != 0
-                    ? $"{baseUrl}/Items/{dto.Id}/Images/Backdrop/0"
                     : null;
             meta.Released = dto.PremiereDate?.ToString("o");
         }
