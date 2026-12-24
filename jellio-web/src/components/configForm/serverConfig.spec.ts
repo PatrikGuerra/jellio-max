@@ -64,6 +64,15 @@ describe('toServerConfig', () => {
     });
   });
 
+  it('should keep the Cinemeta episode list unless Jellyfin is chosen', () => {
+    const base = { serverName: 'srv', libraries: [] };
+
+    expect(toServerConfig(base).episodeList).toBe('Cinemeta');
+    expect(
+      toServerConfig({ ...base, episodeList: 'Jellyfin' }).episodeList,
+    ).toBe('Jellyfin');
+  });
+
   it('should send the sort order chosen for every library, also for disabled ones', () => {
     const serverConfig = toServerConfig({
       serverName: 'srv',

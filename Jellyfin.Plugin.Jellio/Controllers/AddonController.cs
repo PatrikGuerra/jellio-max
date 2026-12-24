@@ -84,13 +84,34 @@ public class AddonController : ControllerBase
         return null;
     }
 
+    private static async Task<EpisodeHint?> GetEpisodeHintFromCinemeta(string imdbId, int season, int episode)
+    {
+        try
+        {
+            using var response = await _httpClient.GetAsync($"https://v3-cinemeta.strem.io/meta/series/tt{imdbId}.json").ConfigureAwait(false);
+            if (!response.IsSuccessStatusCode)
+            {
+                return null;
+            }
+
+            using var doc = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync().ConfigureAwait(false)).ConfigureAwait(false);
+            return doc.RootElement.TryGetProperty("meta", out var meta) ? EpisodeMatcher.FromCinemeta(meta, season, episode) : null;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
+        {
+            LogBuffer.AddLog($"[Stream] Cinemeta episode lookup failed: {ex.Message}", LogLevel.Warning);
+            return null;
+        }
+    }
+
     private string GetBaseUrl(string? overrideBaseUrl = null) => JellyfinBaseUrl.Of(Request, overrideBaseUrl);
 
     private static MetaDto MapToMeta(
         BaseItemDto dto,
         StremioType stremioType,
         string baseUrl,
-        bool includeDetails = false
+        bool includeDetails = false,
+        bool useJellyfinEpisodeList = false
     )
     {
         string? releaseInfo = null;
@@ -114,7 +135,7 @@ public class AddonController : ControllerBase
 
         var meta = new MetaDto
         {
-            Id = dto.ProviderIds.TryGetValue("Imdb", out var idVal) ? idVal : $"jelliomax:{dto.Id}",
+            Id = dto.ProviderIds.TryGetValue("Imdb", out var idVal) && !(useJellyfinEpisodeList && stremioType == StremioType.Series) ? idVal : $"jelliomax:{dto.Id}",
             Type = stremioType.ToString().ToLower(CultureInfo.InvariantCulture),
             Name = dto.Name,
             Poster = $"{baseUrl}/Items/{dto.Id}/Images/Primary",
@@ -348,7 +369,7 @@ public class AddonController : ControllerBase
         var result = folder.GetItems(query);
         var dtos = _dtoService.GetBaseItemDtos(result.Items, dtoOptions, user);
         var baseUrl = GetBaseUrl(config.PublicBaseUrl);
-        var metas = dtos.Select(dto => MapToMeta(dto, stremioType, baseUrl));
+        var metas = dtos.Select(dto => MapToMeta(dto, stremioType, baseUrl, useJellyfinEpisodeList: Plugin.Instance?.Configuration.EpisodeList == EpisodeListSource.Jellyfin));
 
         return Ok(new { metas });
     }
@@ -373,7 +394,7 @@ public class AddonController : ControllerBase
         };
         var dto = _dtoService.GetBaseItemDto(item, dtoOptions, user);
         var baseUrl = GetBaseUrl(config.PublicBaseUrl);
-        var meta = MapToMeta(dto, stremioType, baseUrl, includeDetails: true);
+        var meta = MapToMeta(dto, stremioType, baseUrl, includeDetails: true, useJellyfinEpisodeList: Plugin.Instance?.Configuration.EpisodeList == EpisodeListSource.Jellyfin);
 
         if (stremioType is StremioType.Series)
         {
@@ -476,6 +497,17 @@ public class AddonController : ControllerBase
         LogBuffer.AddLog($"[Stream] TV Episode request: IMDB={imdbId}, Season={seasonNum}, Episode={episodeNum}", LogLevel.Info);
 
         var episodeItems = _itemResolver.Resolve(user, new ImdbEpisodeId($"tt{imdbId}", seasonNum, episodeNum));
+        if (episodeItems.Count == 0)
+        {
+            // IMDb and Jellyfin may number an episode differently (specials, OVAs), so look for it by the air date or title that IMDb gives it.
+            var hint = await GetEpisodeHintFromCinemeta(imdbId, seasonNum, episodeNum).ConfigureAwait(false);
+            if (hint is { } episodeHint)
+            {
+                episodeItems = _itemResolver.ResolveByHint(user, new ImdbEpisodeId($"tt{imdbId}", seasonNum, episodeNum), episodeHint);
+                LogBuffer.AddLog($"[Stream] Looked up Season {seasonNum}, Episode {episodeNum} by air date and title: {episodeItems.Count} match(es)", LogLevel.Info);
+            }
+        }
+
         LogBuffer.AddLog($"[Stream] Found {episodeItems.Count} episode(s) for Season {seasonNum}, Episode {episodeNum}", LogLevel.Info);
 
         if (episodeItems.Count == 0)

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using Jellyfin.Plugin.Jellio.Catalogs;
 using Jellyfin.Plugin.Jellio.Streams;
 using MediaBrowser.Model.Plugins;
 
@@ -19,6 +20,7 @@ public class PluginConfiguration : BasePluginConfiguration
     public TranscodeMode VideoTranscodeMode { get; set; } = TranscodeMode.Adaptive;
     public TranscodeMode AudioTranscodeMode { get; set; } = TranscodeMode.Adaptive;
     public int MaxBitrateMbps { get; set; } = 0;
+    public EpisodeListSource EpisodeList { get; set; } = EpisodeListSource.Cinemeta;
     public List<Guid> SelectedLibraries { get; set; } = new();
     public Collection<LibraryCatalogSortOrder> CatalogSortOrders { get; init; } = [];
 

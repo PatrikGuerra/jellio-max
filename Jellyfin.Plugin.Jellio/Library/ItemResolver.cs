@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Jellyfin.Data.Enums;
@@ -25,14 +26,7 @@ public sealed class ItemResolver(ILibraryManager libraryManager)
 
     public IReadOnlyList<BaseItem> Resolve(User user, ImdbEpisodeId id)
     {
-        var seriesIds = libraryManager
-            .GetItemList(new InternalItemsQuery(user)
-            {
-                IncludeItemTypes = [BaseItemKind.Series],
-                HasAnyProviderId = new Dictionary<string, string> { [MetadataProvider.Imdb.ToString()] = id.SeriesImdbId },
-            })
-            .Select(series => series.Id)
-            .ToArray();
+        var seriesIds = SeriesIds(user, id);
 
         // An empty AncestorIds filter matches the episodes of every series. Without this return, a series that is not in the library would find the same episode of every series.
         if (seriesIds.Length == 0)
@@ -48,4 +42,38 @@ public sealed class ItemResolver(ILibraryManager libraryManager)
             IndexNumber = id.Episode,
         });
     }
+
+    /// <summary>
+    /// Finds an episode that Jellyfin numbers differently from IMDb, by the air date or the title that IMDb gives it.
+    /// </summary>
+    /// <param name="user">The user whose library is searched.</param>
+    /// <param name="id">The IMDb episode.</param>
+    /// <param name="hint">The IMDb air date and title of the episode.</param>
+    /// <returns>The episode, or nothing when no single episode matches.</returns>
+    public IReadOnlyList<BaseItem> ResolveByHint(User user, ImdbEpisodeId id, EpisodeHint hint)
+    {
+        var seriesIds = SeriesIds(user, id);
+        if (seriesIds.Length == 0)
+        {
+            return [];
+        }
+
+        var episodes = libraryManager.GetItemList(new InternalItemsQuery(user)
+        {
+            IncludeItemTypes = [BaseItemKind.Episode],
+            AncestorIds = seriesIds,
+        });
+
+        return EpisodeMatcher.Find(episodes, episode => episode.Name, episode => episode.PremiereDate, hint) is { } match ? [match] : [];
+    }
+
+    private Guid[] SeriesIds(User user, ImdbEpisodeId id) =>
+        libraryManager
+            .GetItemList(new InternalItemsQuery(user)
+            {
+                IncludeItemTypes = [BaseItemKind.Series],
+                HasAnyProviderId = new Dictionary<string, string> { [MetadataProvider.Imdb.ToString()] = id.SeriesImdbId },
+            })
+            .Select(series => series.Id)
+            .ToArray();
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Jellyfin.Plugin.Jellio.Catalogs;
 using Jellyfin.Plugin.Jellio.Configuration;
 using Jellyfin.Plugin.Jellio.Streams;
 
@@ -17,6 +18,7 @@ public class SaveConfigRequest
     public TranscodeMode VideoTranscodeMode { get; set; }
     public TranscodeMode AudioTranscodeMode { get; set; }
     public int MaxBitrateMbps { get; set; }
+    public EpisodeListSource EpisodeList { get; set; }
     public List<string>? SelectedLibraries { get; set; }
     public IReadOnlyList<CatalogSortOrderDto>? CatalogSortOrders { get; init; }
 
@@ -32,6 +34,7 @@ public class SaveConfigRequest
             VideoTranscodeMode = VideoTranscodeMode,
             AudioTranscodeMode = AudioTranscodeMode,
             MaxBitrateMbps = Math.Max(0, MaxBitrateMbps),
+            EpisodeList = EpisodeList,
             SelectedLibraries = (SelectedLibraries ?? [])
                 .Where(id => Guid.TryParse(id, out _))
                 .Select(Guid.Parse)

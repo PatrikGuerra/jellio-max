@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { catalogSortOrders } from '@/components/configForm/catalogSortOrder';
 import { deliveryModes } from '@/components/configForm/deliveryMode';
+import { episodeLists } from '@/components/configForm/episodeList';
 import { maxResolutions } from '@/components/configForm/maxResolution';
 import { transcodeModes } from '@/components/configForm/transcodeMode';
 
@@ -23,6 +24,7 @@ export const formSchema = z.object({
   videoTranscodeMode: z.enum(transcodeModes).default('Adaptive'),
   audioTranscodeMode: z.enum(transcodeModes).default('Adaptive'),
   maxBitrateMbps: z.number().int().min(0).default(0),
+  episodeList: z.enum(episodeLists).default('Cinemeta'),
 });
 
 export type ConfigFormType = z.input<typeof formSchema>;

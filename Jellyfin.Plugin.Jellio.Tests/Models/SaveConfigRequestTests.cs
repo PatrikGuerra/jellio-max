@@ -36,6 +36,8 @@ public class SaveConfigRequestTests
     [Fact]
     public void MaxResolution_IsOriginalUnlessTheRequestCapsIt()
     {
+        Assert.Equal(EpisodeListSource.Cinemeta, Read("{}").ToConfiguration().EpisodeList);
+        Assert.Equal(EpisodeListSource.Jellyfin, Read("""{"episodeList":"Jellyfin"}""").ToConfiguration().EpisodeList);
         Assert.Equal(MaxResolution.Original, Read("{}").ToConfiguration().MaxResolution);
         Assert.Equal(MaxResolution.P720, Read("""{"maxResolution":"P720"}""").ToConfiguration().MaxResolution);
     }

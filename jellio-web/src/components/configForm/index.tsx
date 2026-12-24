@@ -9,6 +9,7 @@ import {
   JellyseerrFieldset,
   PublicBaseUrlField,
   DeliveryModeField,
+  EpisodeListField,
   MaxResolutionField,
   TranscodingFieldset,
 } from '@/components/configForm/fields';
@@ -45,6 +46,7 @@ const ConfigForm: FC<Props> = ({ serverInfo }) => {
       videoTranscodeMode: 'Adaptive',
       audioTranscodeMode: 'Adaptive',
       maxBitrateMbps: 0,
+      episodeList: 'Cinemeta',
     },
   });
 
@@ -89,6 +91,7 @@ const ConfigForm: FC<Props> = ({ serverInfo }) => {
         <DeliveryModeField form={form} />
         <MaxResolutionField form={form} />
         <TranscodingFieldset form={form} />
+        <EpisodeListField form={form} />
         <JellyseerrFieldset form={form} />
         <InstallUrlsContainer form={form} serverInfo={serverInfo} />
         <div className="p-3">

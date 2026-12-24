@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Serialization;
+using Jellyfin.Plugin.Jellio.Catalogs;
 using Jellyfin.Plugin.Jellio.Configuration;
 using Jellyfin.Plugin.Jellio.Streams;
 
@@ -17,6 +18,7 @@ public record ConfigResponse(
     [property: JsonPropertyName("videoTranscodeMode")] TranscodeMode VideoTranscodeMode,
     [property: JsonPropertyName("audioTranscodeMode")] TranscodeMode AudioTranscodeMode,
     [property: JsonPropertyName("maxBitrateMbps")] int MaxBitrateMbps,
+    [property: JsonPropertyName("episodeList")] EpisodeListSource EpisodeList,
     [property: JsonPropertyName("selectedLibraries")] IReadOnlyList<Guid> SelectedLibraries,
     [property: JsonPropertyName("catalogSortOrders")] IReadOnlyList<CatalogSortOrderDto> CatalogSortOrders)
 {
@@ -31,6 +33,7 @@ public record ConfigResponse(
             config.VideoTranscodeMode,
             config.AudioTranscodeMode,
             config.MaxBitrateMbps,
+            config.EpisodeList,
             config.SelectedLibraries,
             config.CatalogSortOrders.Select(stored => new CatalogSortOrderDto(stored.LibraryId, stored.SortOrder)).ToList());
 }

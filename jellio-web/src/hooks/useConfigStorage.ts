@@ -113,6 +113,9 @@ export const useConfigStorage = (
           if (serverConfig.maxBitrateMbps !== undefined) {
             form.setValue('maxBitrateMbps', serverConfig.maxBitrateMbps);
           }
+          if (serverConfig.episodeList) {
+            form.setValue('episodeList', serverConfig.episodeList);
+          }
           if (serverConfig.maxResolution) {
             form.setValue('maxResolution', serverConfig.maxResolution);
           }

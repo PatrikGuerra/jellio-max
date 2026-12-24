@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { catalogSortOrders } from '@/components/configForm/catalogSortOrder';
 import { deliveryModes } from '@/components/configForm/deliveryMode';
+import { episodeLists } from '@/components/configForm/episodeList';
 import { maxResolutions } from '@/components/configForm/maxResolution';
 import { transcodeModes } from '@/components/configForm/transcodeMode';
 import { getBaseUrl, getOrCreateDeviceId } from '@/lib/utils';
@@ -67,6 +68,7 @@ export const saveConfigDataSchema = z.object({
   videoTranscodeMode: z.enum(transcodeModes).optional(),
   audioTranscodeMode: z.enum(transcodeModes).optional(),
   maxBitrateMbps: z.number().optional(),
+  episodeList: z.enum(episodeLists).optional(),
   selectedLibraries: z.array(z.string()).optional(),
   catalogSortOrders: z
     .array(
