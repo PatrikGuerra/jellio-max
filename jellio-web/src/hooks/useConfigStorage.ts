@@ -95,11 +95,8 @@ export const useConfigStorage = (
           if (serverConfig.publicBaseUrl) {
             form.setValue('publicBaseUrl', serverConfig.publicBaseUrl);
           }
-          if (serverConfig.originalFileStreamEnabled !== undefined) {
-            form.setValue(
-              'originalFileStreamEnabled',
-              serverConfig.originalFileStreamEnabled,
-            );
+          if (serverConfig.deliveryMode) {
+            form.setValue('deliveryMode', serverConfig.deliveryMode);
           }
           if (serverConfig.catalogSortOrders?.length) {
             form.setValue(

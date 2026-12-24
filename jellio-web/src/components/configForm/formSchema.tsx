@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { catalogSortOrders } from '@/components/configForm/catalogSortOrder';
+import { deliveryModes } from '@/components/configForm/deliveryMode';
 
 export const formSchema = z.object({
   serverName: z.string(),
@@ -15,7 +16,7 @@ export const formSchema = z.object({
   jellyseerrUrl: z.string().url().or(z.literal('')).default(''),
   jellyseerrApiKey: z.string().default(''),
   publicBaseUrl: z.string().url().or(z.literal('')).default(''),
-  originalFileStreamEnabled: z.boolean().default(false),
+  deliveryMode: z.enum(deliveryModes).default('HlsOnly'),
 });
 
 export type ConfigFormType = z.input<typeof formSchema>;

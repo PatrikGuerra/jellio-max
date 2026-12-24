@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using Jellyfin.Plugin.Jellio.Streams;
 using MediaBrowser.Model.Plugins;
 
 namespace Jellyfin.Plugin.Jellio.Configuration;
@@ -12,8 +13,8 @@ public class PluginConfiguration : BasePluginConfiguration
     public string JellyseerrApiKey { get; set; } = string.Empty;
     public string PublicBaseUrl { get; set; } = string.Empty;
 
-    // Opt-in: some devices cannot play every original file, so it stays off by default (#12).
-    public bool OriginalFileStreamEnabled { get; set; } = false;
+    // The original file stream is opt-in: some devices cannot play every original file (#12).
+    public DeliveryMode DeliveryMode { get; set; } = DeliveryMode.HlsOnly;
     public List<Guid> SelectedLibraries { get; set; } = new();
     public Collection<LibraryCatalogSortOrder> CatalogSortOrders { get; init; } = [];
 }

@@ -1,3 +1,4 @@
+import { defaultDeliveryMode } from '@/components/configForm/deliveryMode';
 import type { ConfigFormType } from '@/components/configForm/formSchema';
 import { stripTrailingSlash } from '@/lib/utils';
 import type { SaveConfigData } from '@/services/backendService';
@@ -7,7 +8,7 @@ export const toServerConfig = (values: ConfigFormType) => ({
   jellyseerrUrl: stripTrailingSlash(values.jellyseerrUrl ?? ''),
   jellyseerrApiKey: values.jellyseerrApiKey ?? '',
   publicBaseUrl: stripTrailingSlash(values.publicBaseUrl ?? ''),
-  originalFileStreamEnabled: values.originalFileStreamEnabled ?? false,
+  deliveryMode: values.deliveryMode ?? defaultDeliveryMode,
   selectedLibraries: values.libraries.map((library) =>
     library.key.replace(/-/g, ''),
   ),

@@ -26,14 +26,13 @@ describe('toServerConfig', () => {
     });
   });
 
-  it('should keep the original file stream off unless it is turned on', () => {
+  it('should deliver HLS only unless another delivery mode is chosen', () => {
     const base = { serverName: 'srv', libraries: [] };
 
-    expect(toServerConfig(base).originalFileStreamEnabled).toBe(false);
+    expect(toServerConfig(base).deliveryMode).toBe('HlsOnly');
     expect(
-      toServerConfig({ ...base, originalFileStreamEnabled: true })
-        .originalFileStreamEnabled,
-    ).toBe(true);
+      toServerConfig({ ...base, deliveryMode: 'DirectOnly' }).deliveryMode,
+    ).toBe('DirectOnly');
   });
 
   it('should send the sort order chosen for every library, also for disabled ones', () => {

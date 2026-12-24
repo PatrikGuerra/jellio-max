@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Jellyfin.Plugin.Jellio.Configuration;
+using Jellyfin.Plugin.Jellio.Streams;
 
 namespace Jellyfin.Plugin.Jellio.Models;
 
@@ -11,7 +12,7 @@ public class SaveConfigRequest
     public string? JellyseerrUrl { get; set; }
     public string? JellyseerrApiKey { get; set; }
     public string? PublicBaseUrl { get; set; }
-    public bool OriginalFileStreamEnabled { get; set; }
+    public DeliveryMode DeliveryMode { get; set; }
     public List<string>? SelectedLibraries { get; set; }
     public IReadOnlyList<CatalogSortOrderDto>? CatalogSortOrders { get; init; }
 
@@ -22,7 +23,7 @@ public class SaveConfigRequest
             JellyseerrUrl = JellyseerrUrl ?? string.Empty,
             JellyseerrApiKey = JellyseerrApiKey ?? string.Empty,
             PublicBaseUrl = PublicBaseUrl ?? string.Empty,
-            OriginalFileStreamEnabled = OriginalFileStreamEnabled,
+            DeliveryMode = DeliveryMode,
             SelectedLibraries = (SelectedLibraries ?? [])
                 .Where(id => Guid.TryParse(id, out _))
                 .Select(Guid.Parse)

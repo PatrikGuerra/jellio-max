@@ -28,8 +28,11 @@ Jellio Max allows you to instantly stream media from your Jellyfin server throug
 
 ![Jellio Max Streaming in Stremio](assets/jellio-stream.PNG)
 
-### Original File Stream (optional)
-Turn on "Original file stream" in the plugin settings to add an extra "Original file" stream for every item. It plays the file as it is, with every audio and subtitle track, so you can switch tracks in Stremio's player (for example a dual-audio file). It is off by default because some devices cannot play every file directly; the regular streams stay available as a fallback.
+### Stream delivery
+Pick "Stream delivery" in the plugin settings:
+- **HLS only** (default): the regular streams, one per audio track.
+- **Original file + HLS**: adds an "Original file" stream first. It plays the file as it is, with every audio and subtitle track, so you can switch tracks in Stremio's player (for example a dual-audio file). The HLS streams stay as a fallback for devices that cannot play the file directly.
+- **Original file only**: just the "Original file" stream.
 
 ### Jellyseerr Integration
 

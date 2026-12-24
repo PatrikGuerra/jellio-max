@@ -2,6 +2,7 @@ using System.Text.Json;
 using Jellyfin.Extensions.Json;
 using Jellyfin.Plugin.Jellio.Catalogs;
 using Jellyfin.Plugin.Jellio.Models;
+using Jellyfin.Plugin.Jellio.Streams;
 
 namespace Jellyfin.Plugin.Jellio.Tests.Models;
 
@@ -25,10 +26,11 @@ public class SaveConfigRequestTests
     }
 
     [Fact]
-    public void OriginalFileStream_IsOffUnlessTheRequestTurnsItOn()
+    public void DeliveryMode_IsHlsOnlyUnlessTheRequestChoosesAnother()
     {
-        Assert.False(Read("""{"jellyseerrEnabled":false}""").ToConfiguration().OriginalFileStreamEnabled);
-        Assert.True(Read("""{"originalFileStreamEnabled":true}""").ToConfiguration().OriginalFileStreamEnabled);
+        Assert.Equal(DeliveryMode.HlsOnly, Read("""{"jellyseerrEnabled":false}""").ToConfiguration().DeliveryMode);
+        Assert.Equal(DeliveryMode.DirectAndHls, Read("""{"deliveryMode":"DirectAndHls"}""").ToConfiguration().DeliveryMode);
+        Assert.Equal(DeliveryMode.DirectOnly, Read("""{"deliveryMode":"DirectOnly"}""").ToConfiguration().DeliveryMode);
     }
 
     [Fact]

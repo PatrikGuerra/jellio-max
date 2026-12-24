@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { catalogSortOrders } from '@/components/configForm/catalogSortOrder';
+import { deliveryModes } from '@/components/configForm/deliveryMode';
 import { getBaseUrl, getOrCreateDeviceId } from '@/lib/utils';
 import { makeApiFetch } from '@/services/apiFetch';
 import { buildAuthHeaders } from '@/services/authHeaders';
@@ -59,7 +60,7 @@ export const saveConfigDataSchema = z.object({
   jellyseerrUrl: z.string().optional(),
   jellyseerrApiKey: z.string().optional(),
   publicBaseUrl: z.string().optional(),
-  originalFileStreamEnabled: z.boolean().optional(),
+  deliveryMode: z.enum(deliveryModes).optional(),
   selectedLibraries: z.array(z.string()).optional(),
   catalogSortOrders: z
     .array(
