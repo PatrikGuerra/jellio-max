@@ -98,6 +98,21 @@ export const useConfigStorage = (
           if (serverConfig.deliveryMode) {
             form.setValue('deliveryMode', serverConfig.deliveryMode);
           }
+          if (serverConfig.videoTranscodeMode) {
+            form.setValue(
+              'videoTranscodeMode',
+              serverConfig.videoTranscodeMode,
+            );
+          }
+          if (serverConfig.audioTranscodeMode) {
+            form.setValue(
+              'audioTranscodeMode',
+              serverConfig.audioTranscodeMode,
+            );
+          }
+          if (serverConfig.maxBitrateMbps !== undefined) {
+            form.setValue('maxBitrateMbps', serverConfig.maxBitrateMbps);
+          }
           if (serverConfig.maxResolution) {
             form.setValue('maxResolution', serverConfig.maxResolution);
           }

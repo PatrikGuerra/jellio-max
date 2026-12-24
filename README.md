@@ -36,6 +36,8 @@ Pick "Stream delivery" in the plugin settings:
 
 "Maximum HLS resolution" caps the height of the HLS streams (4K, 1440p, 1080p or 720p). The default is Original, no cap. The original file stream is never scaled.
 
+"Transcoding" sets the video and the audio to Adaptive (default: copy when Stremio can decode the stream, transcode otherwise), Always transcode, or Never transcode (copy everything, so a player that cannot decode it fails). "Maximum video bitrate" transcodes video above that bitrate; 0 means no limit. These settings apply to the HLS streams only.
+
 ### Jellyseerr Integration
 
 Enable the optional Jellyseerr functionality to be able to directly request media to be sent to Jellyseerr with a simple in-app solution.

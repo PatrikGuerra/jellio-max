@@ -10,6 +10,7 @@ import {
   PublicBaseUrlField,
   DeliveryModeField,
   MaxResolutionField,
+  TranscodingFieldset,
 } from '@/components/configForm/fields';
 import { formSchema } from '@/components/configForm/formSchema.tsx';
 import { InstallUrlsContainer } from '@/components/configForm/installUrls/InstallUrlsContainer';
@@ -41,6 +42,9 @@ const ConfigForm: FC<Props> = ({ serverInfo }) => {
       publicBaseUrl: '',
       deliveryMode: 'HlsOnly',
       maxResolution: 'Original',
+      videoTranscodeMode: 'Adaptive',
+      audioTranscodeMode: 'Adaptive',
+      maxBitrateMbps: 0,
     },
   });
 
@@ -84,6 +88,7 @@ const ConfigForm: FC<Props> = ({ serverInfo }) => {
         <PublicBaseUrlField form={form} />
         <DeliveryModeField form={form} />
         <MaxResolutionField form={form} />
+        <TranscodingFieldset form={form} />
         <JellyseerrFieldset form={form} />
         <InstallUrlsContainer form={form} serverInfo={serverInfo} />
         <div className="p-3">

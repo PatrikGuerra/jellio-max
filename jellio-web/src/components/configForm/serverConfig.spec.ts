@@ -44,6 +44,26 @@ describe('toServerConfig', () => {
     ).toBe('P720');
   });
 
+  it('should not transcode differently unless a mode is chosen', () => {
+    const base = { serverName: 'srv', libraries: [] };
+
+    expect(toServerConfig(base)).toMatchObject({
+      videoTranscodeMode: 'Adaptive',
+      audioTranscodeMode: 'Adaptive',
+      maxBitrateMbps: 0,
+    });
+    expect(
+      toServerConfig({
+        ...base,
+        videoTranscodeMode: 'Force',
+        maxBitrateMbps: 8,
+      }),
+    ).toMatchObject({
+      videoTranscodeMode: 'Force',
+      maxBitrateMbps: 8,
+    });
+  });
+
   it('should send the sort order chosen for every library, also for disabled ones', () => {
     const serverConfig = toServerConfig({
       serverName: 'srv',

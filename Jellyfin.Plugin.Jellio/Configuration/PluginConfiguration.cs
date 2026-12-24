@@ -16,6 +16,11 @@ public class PluginConfiguration : BasePluginConfiguration
     // The original file stream is opt-in: some devices cannot play every original file (#12).
     public DeliveryMode DeliveryMode { get; set; } = DeliveryMode.HlsOnly;
     public MaxResolution MaxResolution { get; set; } = MaxResolution.Original;
+    public TranscodeMode VideoTranscodeMode { get; set; } = TranscodeMode.Adaptive;
+    public TranscodeMode AudioTranscodeMode { get; set; } = TranscodeMode.Adaptive;
+    public int MaxBitrateMbps { get; set; } = 0;
     public List<Guid> SelectedLibraries { get; set; } = new();
     public Collection<LibraryCatalogSortOrder> CatalogSortOrders { get; init; } = [];
+
+    public TranscodePolicy ToTranscodePolicy() => new(VideoTranscodeMode, AudioTranscodeMode, MaxBitrateMbps);
 }

@@ -14,6 +14,9 @@ public class SaveConfigRequest
     public string? PublicBaseUrl { get; set; }
     public DeliveryMode DeliveryMode { get; set; }
     public MaxResolution MaxResolution { get; set; }
+    public TranscodeMode VideoTranscodeMode { get; set; }
+    public TranscodeMode AudioTranscodeMode { get; set; }
+    public int MaxBitrateMbps { get; set; }
     public List<string>? SelectedLibraries { get; set; }
     public IReadOnlyList<CatalogSortOrderDto>? CatalogSortOrders { get; init; }
 
@@ -26,6 +29,9 @@ public class SaveConfigRequest
             PublicBaseUrl = PublicBaseUrl ?? string.Empty,
             DeliveryMode = DeliveryMode,
             MaxResolution = MaxResolution,
+            VideoTranscodeMode = VideoTranscodeMode,
+            AudioTranscodeMode = AudioTranscodeMode,
+            MaxBitrateMbps = Math.Max(0, MaxBitrateMbps),
             SelectedLibraries = (SelectedLibraries ?? [])
                 .Where(id => Guid.TryParse(id, out _))
                 .Select(Guid.Parse)

@@ -1,6 +1,7 @@
 import { defaultDeliveryMode } from '@/components/configForm/deliveryMode';
 import type { ConfigFormType } from '@/components/configForm/formSchema';
 import { defaultMaxResolution } from '@/components/configForm/maxResolution';
+import { defaultTranscodeMode } from '@/components/configForm/transcodeMode';
 import { stripTrailingSlash } from '@/lib/utils';
 import type { SaveConfigData } from '@/services/backendService';
 
@@ -11,6 +12,9 @@ export const toServerConfig = (values: ConfigFormType) => ({
   publicBaseUrl: stripTrailingSlash(values.publicBaseUrl ?? ''),
   deliveryMode: values.deliveryMode ?? defaultDeliveryMode,
   maxResolution: values.maxResolution ?? defaultMaxResolution,
+  videoTranscodeMode: values.videoTranscodeMode ?? defaultTranscodeMode,
+  audioTranscodeMode: values.audioTranscodeMode ?? defaultTranscodeMode,
+  maxBitrateMbps: values.maxBitrateMbps ?? 0,
   selectedLibraries: values.libraries.map((library) =>
     library.key.replace(/-/g, ''),
   ),

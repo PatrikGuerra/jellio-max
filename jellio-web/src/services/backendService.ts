@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { catalogSortOrders } from '@/components/configForm/catalogSortOrder';
 import { deliveryModes } from '@/components/configForm/deliveryMode';
 import { maxResolutions } from '@/components/configForm/maxResolution';
+import { transcodeModes } from '@/components/configForm/transcodeMode';
 import { getBaseUrl, getOrCreateDeviceId } from '@/lib/utils';
 import { makeApiFetch } from '@/services/apiFetch';
 import { buildAuthHeaders } from '@/services/authHeaders';
@@ -63,6 +64,9 @@ export const saveConfigDataSchema = z.object({
   publicBaseUrl: z.string().optional(),
   deliveryMode: z.enum(deliveryModes).optional(),
   maxResolution: z.enum(maxResolutions).optional(),
+  videoTranscodeMode: z.enum(transcodeModes).optional(),
+  audioTranscodeMode: z.enum(transcodeModes).optional(),
+  maxBitrateMbps: z.number().optional(),
   selectedLibraries: z.array(z.string()).optional(),
   catalogSortOrders: z
     .array(

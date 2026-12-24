@@ -179,8 +179,8 @@ public class AddonController : ControllerBase
 
                 StreamDto BuildEntry(EntryStreams entry)
                 {
-                    var streamUrl = $"{baseUrl}/Videos/{dto.Id}/master.m3u8{QueryString.Create(HlsStreamQuery.For(entry, source.Id, authToken, Plugin.Instance?.Configuration.MaxResolution ?? MaxResolution.Original))}";
-                    LogBuffer.AddLog($"[Stream] Generated stream for {dto.Name} ({dto.Id}): {source.Name} - container: {SegmentContainerSelection.For(entry)} - URL: {streamUrl}", LogLevel.Info);
+                    var streamUrl = $"{baseUrl}/Videos/{dto.Id}/master.m3u8{QueryString.Create(HlsStreamQuery.For(entry, source.Id, authToken, Plugin.Instance?.Configuration.MaxResolution ?? MaxResolution.Original, Plugin.Instance?.Configuration.ToTranscodePolicy()))}";
+                    LogBuffer.AddLog($"[Stream] Generated stream for {dto.Name} ({dto.Id}): {source.Name} - container: {SegmentContainerSelection.For(entry, Plugin.Instance?.Configuration.ToTranscodePolicy())} - URL: {streamUrl}", LogLevel.Info);
                     return new StreamDto
                     {
                         Url = streamUrl,

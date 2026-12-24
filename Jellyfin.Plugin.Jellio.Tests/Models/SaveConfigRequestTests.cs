@@ -41,6 +41,16 @@ public class SaveConfigRequestTests
     }
 
     [Fact]
+    public void TranscodeSettings_DefaultToAdaptiveWithoutLimit_AndNeverStoreANegativeBitrate()
+    {
+        Assert.Equal(TranscodePolicy.Default, Read("{}").ToConfiguration().ToTranscodePolicy());
+
+        var policy = Read("""{"videoTranscodeMode":"Force","audioTranscodeMode":"No","maxBitrateMbps":-5}""").ToConfiguration().ToTranscodePolicy();
+
+        Assert.Equal(new TranscodePolicy(TranscodeMode.Force, TranscodeMode.No, 0), policy);
+    }
+
+    [Fact]
     public void RequestWithoutLibraries_StoresNone()
     {
         Assert.Empty(Read("""{"jellyseerrEnabled":false}""").ToConfiguration().SelectedLibraries);

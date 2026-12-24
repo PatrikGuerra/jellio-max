@@ -54,7 +54,7 @@ public class SegmentContainerSelectionTests
     {
         var source = new MediaSourceInfo { MediaStreams = [Video("h264"), Audio("ac3", index: 1), Audio("opus", index: 2)] };
 
-        var containers = EntryStreams.ForSource(source).Select(SegmentContainerSelection.For);
+        var containers = EntryStreams.ForSource(source).Select(entry => SegmentContainerSelection.For(entry));
 
         Assert.Equal([SegmentContainer.MpegTs, SegmentContainer.Fmp4], containers);
     }

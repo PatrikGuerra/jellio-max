@@ -8,9 +8,16 @@ namespace Jellyfin.Plugin.Jellio.Streams;
 /// </summary>
 public static class HlsStreamQuery
 {
-    public static IReadOnlyList<KeyValuePair<string, string?>> For(EntryStreams entry, string mediaSourceId, string authToken, MaxResolution maxResolution = MaxResolution.Original)
+    public static IReadOnlyList<KeyValuePair<string, string?>> For(
+        EntryStreams entry,
+        string mediaSourceId,
+        string authToken,
+        MaxResolution maxResolution = MaxResolution.Original,
+        TranscodePolicy? policy = null)
     {
-        KeyValuePair<string, string?>[] segmentContainer = SegmentContainerSelection.For(entry) == SegmentContainer.Fmp4
+        policy ??= TranscodePolicy.Default;
+
+        KeyValuePair<string, string?>[] segmentContainer = SegmentContainerSelection.For(entry, policy) == SegmentContainer.Fmp4
             ? [new("segmentContainer", "mp4")]
             : [];
 
@@ -22,15 +29,29 @@ public static class HlsStreamQuery
             ? []
             : [new("maxHeight", ((int)maxResolution).ToString(CultureInfo.InvariantCulture))];
 
+        KeyValuePair<string, string?>[] maxBitrate = policy.MaxVideoBitrate is { } bitrate
+            ? [new("videoBitRate", bitrate.ToString(CultureInfo.InvariantCulture))]
+            : [];
+
+        KeyValuePair<string, string?>[] noVideoCopy = policy.Video == TranscodeMode.Force ? [new("allowVideoStreamCopy", "false")] : [];
+        KeyValuePair<string, string?>[] noAudioCopy = policy.Audio == TranscodeMode.Force ? [new("allowAudioStreamCopy", "false")] : [];
+
+        // "No transcode" declares the source codec as playable, so Jellyfin copies the stream whatever it is.
+        var videoCodec = policy.Video == TranscodeMode.No && entry.Video is not null ? entry.Video.Codec : DeclaredCodecs.StremioPlayerVideo.QueryValue;
+        var audioCodec = policy.Audio == TranscodeMode.No && entry.Audio is not null ? entry.Audio.Codec : DeclaredCodecs.StremioPlayerAudio.QueryValue;
+
         return
         [
             new("mediaSourceId", mediaSourceId),
             new("ApiKey", authToken),
-            new("videoCodec", DeclaredCodecs.StremioPlayerVideo.QueryValue),
-            new("audioCodec", DeclaredCodecs.StremioPlayerAudio.QueryValue),
+            new("videoCodec", videoCodec),
+            new("audioCodec", audioCodec),
             .. audioStreamIndex,
             .. segmentContainer,
             .. maxHeight,
+            .. maxBitrate,
+            .. noVideoCopy,
+            .. noAudioCopy,
         ];
     }
 }

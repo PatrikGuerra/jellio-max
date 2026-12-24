@@ -17,12 +17,15 @@ public static class SegmentContainerSelection
 
     private static readonly HashSet<string> MpegTsAudioCodecs = new(["aac", "mp3", "ac3", "eac3"], StringComparer.OrdinalIgnoreCase);
 
-    public static SegmentContainer For(EntryStreams entry) =>
-        FitsMpegTs(entry.Video, DeclaredCodecs.StremioPlayerVideo, MpegTsVideoCodecs)
-        && FitsMpegTs(entry.Audio, DeclaredCodecs.StremioPlayerAudio, MpegTsAudioCodecs)
-            ? SegmentContainer.MpegTs
-            : SegmentContainer.Fmp4;
+    public static SegmentContainer For(EntryStreams entry, TranscodePolicy? policy = null)
+    {
+        policy ??= TranscodePolicy.Default;
+        return FitsMpegTs(entry.Video, policy.VideoOutputCodec, MpegTsVideoCodecs)
+            && FitsMpegTs(entry.Audio, policy.AudioOutputCodec, MpegTsAudioCodecs)
+                ? SegmentContainer.MpegTs
+                : SegmentContainer.Fmp4;
+    }
 
-    private static bool FitsMpegTs(MediaStream? stream, DeclaredCodecs declaredCodecs, HashSet<string> mpegTsCodecs) =>
-        stream is null || mpegTsCodecs.Contains(declaredCodecs.OutputCodecFor(stream.Codec));
+    private static bool FitsMpegTs(MediaStream? stream, Func<MediaStream, string> outputCodec, HashSet<string> mpegTsCodecs) =>
+        stream is null || mpegTsCodecs.Contains(outputCodec(stream));
 }

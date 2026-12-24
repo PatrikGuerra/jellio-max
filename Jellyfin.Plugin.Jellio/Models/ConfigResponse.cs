@@ -14,6 +14,9 @@ public record ConfigResponse(
     [property: JsonPropertyName("publicBaseUrl")] string PublicBaseUrl,
     [property: JsonPropertyName("deliveryMode")] DeliveryMode DeliveryMode,
     [property: JsonPropertyName("maxResolution")] MaxResolution MaxResolution,
+    [property: JsonPropertyName("videoTranscodeMode")] TranscodeMode VideoTranscodeMode,
+    [property: JsonPropertyName("audioTranscodeMode")] TranscodeMode AudioTranscodeMode,
+    [property: JsonPropertyName("maxBitrateMbps")] int MaxBitrateMbps,
     [property: JsonPropertyName("selectedLibraries")] IReadOnlyList<Guid> SelectedLibraries,
     [property: JsonPropertyName("catalogSortOrders")] IReadOnlyList<CatalogSortOrderDto> CatalogSortOrders)
 {
@@ -25,6 +28,9 @@ public record ConfigResponse(
             config.PublicBaseUrl,
             config.DeliveryMode,
             config.MaxResolution,
+            config.VideoTranscodeMode,
+            config.AudioTranscodeMode,
+            config.MaxBitrateMbps,
             config.SelectedLibraries,
             config.CatalogSortOrders.Select(stored => new CatalogSortOrderDto(stored.LibraryId, stored.SortOrder)).ToList());
 }
