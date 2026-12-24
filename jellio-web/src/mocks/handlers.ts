@@ -1,7 +1,7 @@
 import { http, HttpResponse } from 'msw';
 
 export const handlers = [
-  http.get('/jelliopp/server-info', () =>
+  http.get('/jelliomax/server-info', () =>
     HttpResponse.json({
       name: 'Dev Jellyfin',
       libraries: [
@@ -18,7 +18,7 @@ export const handlers = [
       ],
     }),
   ),
-  http.get('/jelliopp/get-config', () =>
+  http.get('/jelliomax/get-config', () =>
     HttpResponse.json({
       jellyseerrEnabled: false,
       jellyseerrUrl: '',
@@ -27,11 +27,11 @@ export const handlers = [
       selectedLibraries: [],
     }),
   ),
-  http.post('/jelliopp/start-session', () =>
+  http.post('/jelliomax/start-session', () =>
     HttpResponse.json({ accessToken: 'dev-addon-session-token' }),
   ),
-  http.post('/jelliopp/save-config', () => HttpResponse.json({ ok: true })),
-  http.get('/jelliopp/logs', () =>
+  http.post('/jelliomax/save-config', () => HttpResponse.json({ ok: true })),
+  http.get('/jelliomax/logs', () =>
     HttpResponse.json({
       logs: [
         {
@@ -42,5 +42,5 @@ export const handlers = [
       ],
     }),
   ),
-  http.post('/jelliopp/logs/clear', () => HttpResponse.json({ ok: true })),
+  http.post('/jelliomax/logs/clear', () => HttpResponse.json({ ok: true })),
 ];

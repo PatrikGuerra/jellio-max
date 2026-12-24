@@ -21,7 +21,7 @@ public class SubtitleResponsesTests
 
         Assert.Equivalent(
             new SubtitleDto(
-                Id: "jelliopp:a1b2c3:4",
+                Id: "jelliomax:a1b2c3:4",
                 Url: $"{BaseUrl}/Videos/{ItemId}/a1b2c3/Subtitles/4/0/Stream.srt?ApiKey=token%2Fwith%2Bspecial%3Dchars",
                 Lang: "eng",
                 Label: "SDH",

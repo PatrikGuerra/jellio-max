@@ -7,7 +7,7 @@ import { sortOrdersFromServer } from '@/components/configForm/serverConfig';
 import { getConfigFromServer } from '@/services/backendService';
 import type { Library } from '@/types';
 
-const STORAGE_KEY = 'jelliopp_config';
+const STORAGE_KEY = 'jelliomax_config';
 
 const storedConfigSchema = z.object({
   libraries: z

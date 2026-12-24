@@ -1,11 +1,11 @@
-name: "Jellio++"
-guid: "e874be83-fe36-4568-abac-f5ce0574b409"
+name: "Jellio Max"
+guid: "20f35503-1318-4828-906a-87cb6527b428"
 targetAbi: "12.0.0.0"
-overview: "Integrates Jellio++ features with Jellyfin."
+overview: "Integrates Jellio Max features with Jellyfin."
 description: |
-  This plugin provides integration between Jellyfin and the Jellio++ service.
-  Fork of InfiniteAvenger/jellio-plus.
+  This plugin provides integration between Jellyfin and the Jellio Max service.
+  Fork of wujekbogdan/jellio-plus-plus.
 category: "General"
-owner: "wujekbogdan"
+owner: "PatrikGuerra"
 artifacts:
   - "Jellyfin.Plugin.Jellio.dll"

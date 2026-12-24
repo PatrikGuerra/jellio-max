@@ -18,7 +18,7 @@ internal static class SubtitleResponses
         var apiKey = $"ApiKey={Uri.EscapeDataString(authToken)}";
 
         return new(
-            Id: $"jelliopp:{track.MediaSourceId}:{Invariant(track.StreamIndex)}",
+            Id: $"jelliomax:{track.MediaSourceId}:{Invariant(track.StreamIndex)}",
             Url: $"{versionUrl}/Subtitles/{Invariant(track.StreamIndex)}/0/Stream.{track.Format.ToString().ToLowerInvariant()}?{apiKey}",
             Lang: track.Language,
             Label: track.Label,

@@ -16,9 +16,9 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
         Instance = this;
     }
 
-    public override string Name => "Jellio++";
+    public override string Name => "Jellio Max";
 
-    public override Guid Id => Guid.Parse("e874be83-fe36-4568-abac-f5ce0574b409");
+    public override Guid Id => Guid.Parse("20f35503-1318-4828-906a-87cb6527b428");
 
     public static Plugin? Instance { get; private set; }
 

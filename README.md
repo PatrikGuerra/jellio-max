@@ -1,21 +1,16 @@
-# Jellio++
-[![Release](https://img.shields.io/github/v/release/wujekbogdan/jellio-plus-plus)](https://github.com/wujekbogdan/jellio-plus-plus/releases)
+# Jellio Max
+[![Release](https://img.shields.io/github/v/release/PatrikGuerra/jellio-plus-plus)](https://github.com/PatrikGuerra/jellio-plus-plus/releases)
 
 Stream your Jellyfin library directly in Stremio with seamless integration.
 
-**Jellio++** is a fork of a fork:
+**Jellio Max** is a fork of a fork of a fork:
 
 - [**Jellio**](https://github.com/vanchaxy/jellio) by [Vanchaxy](https://github.com/vanchaxy) - the original Jellyfin↔Stremio bridge.
 - [**Jellio+**](https://github.com/InfiniteAvenger/jellio-plus) by [InfiniteAvenger](https://github.com/InfiniteAvenger) - fork adding Jellyfin 10.11.x support.
-- **Jellio++** - this fork. Adds:
-  - Jellyfin 12 support
-  - One stream entry per audio track
-  - HLS streaming with proper seeking
-  - OpenSubtitles hashes for subtitle matching
-  - Public base URL support
-  - A bunch of other fixes upstream hasn't taken yet
+- [**Jellio++**](https://github.com/wujekbogdan/jellio-plus-plus) by [wujekbogdan](https://github.com/wujekbogdan) - adds Jellyfin 12 support, one stream entry per audio track, HLS streaming with proper seeking, OpenSubtitles hashes, public base URL support and Jellyfin subtitles.
+- **Jellio Max** - this fork. Adds an optional original file stream with every audio and subtitle track ([PR #41](https://github.com/wujekbogdan/jellio-plus-plus/pull/41)). It has its own plugin ID, addon ID and URLs (`/jelliomax/...`), so it installs next to Jellio++ without overwriting it.
 
-**Every fork gets another `+`. We don't make the rules!**
+**Install only one of them in Stremio.** If both addons are added, every catalog and stream shows up twice.
 
 ## Features
 
@@ -28,9 +23,9 @@ Stream your Jellyfin library directly in Stremio with seamless integration.
 
 ### Browsing Your Library in Stremio
 
-Jellio++ allows you to instantly stream media from your Jellyfin server through Stremio. Simply search for the media in Stremio, and if it is on your Jellyfin server, it will appear!
+Jellio Max allows you to instantly stream media from your Jellyfin server through Stremio. Simply search for the media in Stremio, and if it is on your Jellyfin server, it will appear!
 
-![Jellio++ Streaming in Stremio](assets/jellio-stream.PNG)
+![Jellio Max Streaming in Stremio](assets/jellio-stream.PNG)
 
 ### Jellyseerr Integration
 
@@ -40,19 +35,19 @@ Enable the optional Jellyseerr functionality to be able to directly request medi
 
 ### Download
 
-[Download](https://github.com/wujekbogdan/jellio-plus-plus/releases/latest) the most recent `jellio_<version>.zip` from the releases page.
+[Download](https://github.com/PatrikGuerra/jellio-plus-plus/releases/latest) the most recent `jellio_<version>.zip` from the releases page.
 
-NOTICE: **Jellyfin 12 or later is required**. On Jellyfin 10.11.x, use [v1.6.0](https://github.com/wujekbogdan/jellio-plus-plus/releases/tag/v1.6.0).
+NOTICE: **Jellyfin 12 or later is required**. On Jellyfin 10.11.x, use [Jellio++ v1.6.0](https://github.com/wujekbogdan/jellio-plus-plus/releases/tag/v1.6.0).
 
 ### Installation
 
 NOTICE: Your Jellyfin instance needs to be reachable over HTTPS because Stremio requires HTTPS for addon URLs. You need an HTTPS tunnel such as Cloudflare Tunnel, Tailscale Funnel, ngrok, etc.
 
 1. Open Jellyfin Dashboard > Plugins > Manage Repositories
-2. Click "New Repository" and add "Jellio++" for the name, and `https://raw.githubusercontent.com/wujekbogdan/jellio-plus-plus/metadata/jellyfin-repo-manifest.json` for the repository url
-3. Go back to Plugins, and under "All" find and install Jellio++
+2. Click "New Repository" and add "Jellio Max" for the name, and `https://raw.githubusercontent.com/PatrikGuerra/jellio-plus-plus/metadata/jellyfin-repo-manifest.json` for the repository url
+3. Go back to Plugins, and under "All" find and install Jellio Max
 4. Restart Jellyfin
-5. Jellyfin Dashboard > Plugins > Installed > Jellio++ and then click "Settings"
+5. Jellyfin Dashboard > Plugins > Installed > Jellio Max and then click "Settings"
 6. Select which libraries you want to be included in Stremio
 7. (Optional) Input your local Jellyseerr url (e.g. `http://192.168.0.105:5055`) and your Jellyseerr API key. Also include your Public URL for Jellyfin (e.g. `https://jellyfin.yourserver.com`)
 8. Click "Save Configuration for Jellyfin"
@@ -79,4 +74,4 @@ npm install
 npm run dev
 ```
 
-Served at http://localhost:5173/jelliopp/. All API calls are mocked with MSW; the UI does not connect to any backend.
+Served at http://localhost:5173/jelliomax/. All API calls are mocked with MSW; the UI does not connect to any backend.

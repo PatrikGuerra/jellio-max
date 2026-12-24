@@ -9,17 +9,17 @@ export const stripTrailingSlash = (url: string) => url.replace(/\/+$/, '');
 
 export function getBaseUrl(publicBaseUrl?: string): string {
   if (publicBaseUrl && publicBaseUrl.length > 0) {
-    return `${stripTrailingSlash(publicBaseUrl)}/jelliopp`;
+    return `${stripTrailingSlash(publicBaseUrl)}/jelliomax`;
   }
-  const match = /.*?\/jelliopp/.exec(window.location.href);
+  const match = /.*?\/jelliomax/.exec(window.location.href);
   if (!match) {
-    throw new Error('URL must include /jelliopp');
+    throw new Error('URL must include /jelliomax');
   }
   return match[0];
 }
 
 export function getOrCreateDeviceId(): string {
-  const key = 'jelliopp_device_id';
+  const key = 'jelliomax_device_id';
   let id = localStorage.getItem(key);
   if (!id) {
     // Simple, stable identifier for header metadata

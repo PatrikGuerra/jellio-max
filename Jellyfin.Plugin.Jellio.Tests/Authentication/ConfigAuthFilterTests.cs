@@ -27,7 +27,7 @@ public class ConfigAuthFilterTests
     public async Task ValidKey_HandsTheUserToTheAction()
     {
         var user = new User("alice", "provider", "reset-provider") { Id = Guid.NewGuid() };
-        var device = new Device(user.Id, "Jellio++", "1.0", "Stremio", "device-1");
+        var device = new Device(user.Id, "Jellio Max", "1.0", "Stremio", "device-1");
         _deviceManager.GetDevices(Arg.Any<DeviceQuery>()).Returns(new QueryResult<Device>([device]));
         _userManager.GetUserById(user.Id).Returns(user);
 
@@ -55,7 +55,7 @@ public class ConfigAuthFilterTests
     [Fact]
     public async Task KeyOfADeletedUser_IsRejectedAsUnauthorized()
     {
-        var device = new Device(Guid.NewGuid(), "Jellio++", "1.0", "Stremio", "device-1");
+        var device = new Device(Guid.NewGuid(), "Jellio Max", "1.0", "Stremio", "device-1");
         _deviceManager.GetDevices(Arg.Any<DeviceQuery>()).Returns(new QueryResult<Device>([device]));
 
         var authorizationContext = new AuthorizationFilterContext(CreateActionContext(EncodeConfig(device.AccessToken)), []);

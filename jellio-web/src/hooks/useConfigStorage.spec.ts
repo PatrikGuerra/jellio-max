@@ -25,7 +25,7 @@ const renderStoredForm = (
   storedConfig: unknown,
   { accessToken }: { accessToken?: string } = {},
 ) => {
-  localStorage.setItem('jelliopp_config', JSON.stringify(storedConfig));
+  localStorage.setItem('jelliomax_config', JSON.stringify(storedConfig));
   return renderHook(() => {
     const form = useForm<ConfigFormType>({
       defaultValues: { serverName: 'srv', libraries: [], sortOrders: {} },

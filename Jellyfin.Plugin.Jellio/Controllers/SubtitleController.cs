@@ -16,16 +16,16 @@ namespace Jellyfin.Plugin.Jellio.Controllers;
 
 [ApiController]
 [ConfigAuthorize]
-[Route("jelliopp/{config}/subtitles")]
+[Route("jelliomax/{config}/subtitles")]
 [Produces(MediaTypeNames.Application.Json)]
 public class SubtitleController(ItemResolver itemResolver, IDtoService dtoService) : ControllerBase
 {
     private readonly SubtitleLookup _lookup = new(itemResolver, dtoService);
 
-    [HttpGet("{stremioType}/jelliopp:{mediaId:guid}.json")]
-    [HttpGet("{stremioType}/jelliopp:{mediaId:guid}/{extra}.json")]
+    [HttpGet("{stremioType}/jelliomax:{mediaId:guid}.json")]
+    [HttpGet("{stremioType}/jelliomax:{mediaId:guid}/{extra}.json")]
     public IActionResult GetLibraryItemSubtitles([ConfigFromBase64Json] ConfigModel config, [AuthenticatedUser] User user, Guid mediaId) =>
-        Respond(config, $"jelliopp:{mediaId}", playingFile => _lookup.For(user, new LibraryItemId(mediaId), playingFile));
+        Respond(config, $"jelliomax:{mediaId}", playingFile => _lookup.For(user, new LibraryItemId(mediaId), playingFile));
 
     [HttpGet("movie/tt{imdbId}.json")]
     [HttpGet("movie/tt{imdbId}/{extra}.json")]
