@@ -203,7 +203,7 @@ public class AddonController : ControllerBase
                     return new StreamDto
                     {
                         Url = streamUrl,
-                        Name = "Jellio++",
+                        Name = "Jellio Max",
                         Description = isMultiMediaSource ? $"Original file · {source.Name}" : "Original file · all audio and subtitle tracks",
                         BehaviorHints = new BehaviorHintsDto
                         {
