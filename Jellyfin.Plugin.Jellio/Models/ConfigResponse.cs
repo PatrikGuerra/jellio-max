@@ -13,6 +13,7 @@ public record ConfigResponse(
     [property: JsonPropertyName("jellyseerrApiKey")] string JellyseerrApiKey,
     [property: JsonPropertyName("publicBaseUrl")] string PublicBaseUrl,
     [property: JsonPropertyName("deliveryMode")] DeliveryMode DeliveryMode,
+    [property: JsonPropertyName("maxResolution")] MaxResolution MaxResolution,
     [property: JsonPropertyName("selectedLibraries")] IReadOnlyList<Guid> SelectedLibraries,
     [property: JsonPropertyName("catalogSortOrders")] IReadOnlyList<CatalogSortOrderDto> CatalogSortOrders)
 {
@@ -23,6 +24,7 @@ public record ConfigResponse(
             config.JellyseerrApiKey,
             config.PublicBaseUrl,
             config.DeliveryMode,
+            config.MaxResolution,
             config.SelectedLibraries,
             config.CatalogSortOrders.Select(stored => new CatalogSortOrderDto(stored.LibraryId, stored.SortOrder)).ToList());
 }

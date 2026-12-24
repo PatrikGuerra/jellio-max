@@ -34,6 +34,8 @@ Pick "Stream delivery" in the plugin settings:
 - **Original file + HLS**: adds an "Original file" stream first. It plays the file as it is, with every audio and subtitle track, so you can switch tracks in Stremio's player (for example a dual-audio file). The HLS streams stay as a fallback for devices that cannot play the file directly.
 - **Original file only**: just the "Original file" stream.
 
+"Maximum HLS resolution" caps the height of the HLS streams (4K, 1440p, 1080p or 720p). The default is Original, no cap. The original file stream is never scaled.
+
 ### Jellyseerr Integration
 
 Enable the optional Jellyseerr functionality to be able to directly request media to be sent to Jellyseerr with a simple in-app solution.

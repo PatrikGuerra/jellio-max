@@ -35,6 +35,19 @@ public class HlsStreamQueryTests
             query.Select(parameter => (parameter.Key, parameter.Value)));
     }
 
+    [Theory]
+    [InlineData(MaxResolution.Original, null)]
+    [InlineData(MaxResolution.P2160, "2160")]
+    [InlineData(MaxResolution.P720, "720")]
+    public void For_MaxResolution_SetsMaxHeightOnlyWhenCapped(MaxResolution maxResolution, string? expectedMaxHeight)
+    {
+        var entry = Assert.Single(EntryStreams.ForSource(SourceWith(Video("h264"), Audio("aac", index: 1))));
+
+        var query = HlsStreamQuery.For(entry, mediaSourceId: "source-id", authToken: "token", maxResolution);
+
+        Assert.Equal(expectedMaxHeight, query.FirstOrDefault(parameter => parameter.Key == "maxHeight").Value);
+    }
+
     private static MediaSourceInfo SourceWith(params MediaStream[] streams) => new() { MediaStreams = streams };
 
     private static MediaStream Video(string codec) => new() { Type = MediaStreamType.Video, Index = 0, Codec = codec };

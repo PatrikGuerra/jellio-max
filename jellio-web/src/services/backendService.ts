@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { catalogSortOrders } from '@/components/configForm/catalogSortOrder';
 import { deliveryModes } from '@/components/configForm/deliveryMode';
+import { maxResolutions } from '@/components/configForm/maxResolution';
 import { getBaseUrl, getOrCreateDeviceId } from '@/lib/utils';
 import { makeApiFetch } from '@/services/apiFetch';
 import { buildAuthHeaders } from '@/services/authHeaders';
@@ -61,6 +62,7 @@ export const saveConfigDataSchema = z.object({
   jellyseerrApiKey: z.string().optional(),
   publicBaseUrl: z.string().optional(),
   deliveryMode: z.enum(deliveryModes).optional(),
+  maxResolution: z.enum(maxResolutions).optional(),
   selectedLibraries: z.array(z.string()).optional(),
   catalogSortOrders: z
     .array(

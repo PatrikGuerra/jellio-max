@@ -34,6 +34,13 @@ public class SaveConfigRequestTests
     }
 
     [Fact]
+    public void MaxResolution_IsOriginalUnlessTheRequestCapsIt()
+    {
+        Assert.Equal(MaxResolution.Original, Read("{}").ToConfiguration().MaxResolution);
+        Assert.Equal(MaxResolution.P720, Read("""{"maxResolution":"P720"}""").ToConfiguration().MaxResolution);
+    }
+
+    [Fact]
     public void RequestWithoutLibraries_StoresNone()
     {
         Assert.Empty(Read("""{"jellyseerrEnabled":false}""").ToConfiguration().SelectedLibraries);

@@ -8,7 +8,7 @@ namespace Jellyfin.Plugin.Jellio.Streams;
 /// </summary>
 public static class HlsStreamQuery
 {
-    public static IReadOnlyList<KeyValuePair<string, string?>> For(EntryStreams entry, string mediaSourceId, string authToken)
+    public static IReadOnlyList<KeyValuePair<string, string?>> For(EntryStreams entry, string mediaSourceId, string authToken, MaxResolution maxResolution = MaxResolution.Original)
     {
         KeyValuePair<string, string?>[] segmentContainer = SegmentContainerSelection.For(entry) == SegmentContainer.Fmp4
             ? [new("segmentContainer", "mp4")]
@@ -18,6 +18,10 @@ public static class HlsStreamQuery
             ? []
             : [new("audioStreamIndex", entry.AudioTrack.StreamIndex.ToString(CultureInfo.InvariantCulture))];
 
+        KeyValuePair<string, string?>[] maxHeight = maxResolution == MaxResolution.Original
+            ? []
+            : [new("maxHeight", ((int)maxResolution).ToString(CultureInfo.InvariantCulture))];
+
         return
         [
             new("mediaSourceId", mediaSourceId),
@@ -26,6 +30,7 @@ public static class HlsStreamQuery
             new("audioCodec", DeclaredCodecs.StremioPlayerAudio.QueryValue),
             .. audioStreamIndex,
             .. segmentContainer,
+            .. maxHeight,
         ];
     }
 }

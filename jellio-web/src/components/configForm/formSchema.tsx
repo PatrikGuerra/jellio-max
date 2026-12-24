@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { catalogSortOrders } from '@/components/configForm/catalogSortOrder';
 import { deliveryModes } from '@/components/configForm/deliveryMode';
+import { maxResolutions } from '@/components/configForm/maxResolution';
 
 export const formSchema = z.object({
   serverName: z.string(),
@@ -17,6 +18,7 @@ export const formSchema = z.object({
   jellyseerrApiKey: z.string().default(''),
   publicBaseUrl: z.string().url().or(z.literal('')).default(''),
   deliveryMode: z.enum(deliveryModes).default('HlsOnly'),
+  maxResolution: z.enum(maxResolutions).default('Original'),
 });
 
 export type ConfigFormType = z.input<typeof formSchema>;

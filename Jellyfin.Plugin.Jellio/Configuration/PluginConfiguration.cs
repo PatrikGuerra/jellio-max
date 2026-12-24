@@ -15,6 +15,7 @@ public class PluginConfiguration : BasePluginConfiguration
 
     // The original file stream is opt-in: some devices cannot play every original file (#12).
     public DeliveryMode DeliveryMode { get; set; } = DeliveryMode.HlsOnly;
+    public MaxResolution MaxResolution { get; set; } = MaxResolution.Original;
     public List<Guid> SelectedLibraries { get; set; } = new();
     public Collection<LibraryCatalogSortOrder> CatalogSortOrders { get; init; } = [];
 }

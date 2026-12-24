@@ -13,6 +13,7 @@ public class SaveConfigRequest
     public string? JellyseerrApiKey { get; set; }
     public string? PublicBaseUrl { get; set; }
     public DeliveryMode DeliveryMode { get; set; }
+    public MaxResolution MaxResolution { get; set; }
     public List<string>? SelectedLibraries { get; set; }
     public IReadOnlyList<CatalogSortOrderDto>? CatalogSortOrders { get; init; }
 
@@ -24,6 +25,7 @@ public class SaveConfigRequest
             JellyseerrApiKey = JellyseerrApiKey ?? string.Empty,
             PublicBaseUrl = PublicBaseUrl ?? string.Empty,
             DeliveryMode = DeliveryMode,
+            MaxResolution = MaxResolution,
             SelectedLibraries = (SelectedLibraries ?? [])
                 .Where(id => Guid.TryParse(id, out _))
                 .Select(Guid.Parse)

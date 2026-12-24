@@ -35,6 +35,15 @@ describe('toServerConfig', () => {
     ).toBe('DirectOnly');
   });
 
+  it('should not cap the HLS resolution unless one is chosen', () => {
+    const base = { serverName: 'srv', libraries: [] };
+
+    expect(toServerConfig(base).maxResolution).toBe('Original');
+    expect(
+      toServerConfig({ ...base, maxResolution: 'P720' }).maxResolution,
+    ).toBe('P720');
+  });
+
   it('should send the sort order chosen for every library, also for disabled ones', () => {
     const serverConfig = toServerConfig({
       serverName: 'srv',

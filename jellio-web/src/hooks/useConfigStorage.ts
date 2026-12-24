@@ -98,6 +98,9 @@ export const useConfigStorage = (
           if (serverConfig.deliveryMode) {
             form.setValue('deliveryMode', serverConfig.deliveryMode);
           }
+          if (serverConfig.maxResolution) {
+            form.setValue('maxResolution', serverConfig.maxResolution);
+          }
           if (serverConfig.catalogSortOrders?.length) {
             form.setValue(
               'sortOrders',
