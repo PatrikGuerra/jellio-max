@@ -166,6 +166,14 @@ public class RequestController : ControllerBase
             int id = maybeTmdbId.Value;
             Console.WriteLine($"[Jellyseerr] Using TMDB ID: {id}");
 
+            var currentStatus = await JellyseerrStatus.GetMediaStatusAsync(client, type, id).ConfigureAwait(false);
+            if (JellyseerrStatus.IsRequested(currentStatus))
+            {
+                var (statusName, statusDescription) = JellyseerrStatus.Describe(currentStatus);
+                LogBuffer.AddLog($"[Jellyseerr] Not requesting again, status is {currentStatus}", LogLevel.Info);
+                return Content($"{statusName}: {statusDescription}", "text/plain");
+            }
+
             bool isTV = string.Equals(type, "tv", StringComparison.OrdinalIgnoreCase);
 
             // Build request body - only include seasons for TV shows

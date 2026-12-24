@@ -425,6 +425,17 @@ public class AddonController : ControllerBase
         return GetStreamsResult(user, items, config.AuthToken, config.PublicBaseUrl);
     }
 
+    // One entry that sends the request, or says what became of an earlier one. The request URL stays the same:
+    // the request endpoint refuses to send a second request and answers with the current state.
+    private static async Task<object[]> JellyseerrStreamsAsync(ConfigModel config, string type, string imdbId, string title, string requestUrl)
+    {
+        using var client = JellyseerrStatus.CreateClient(config.JellyseerrUrl!, config.JellyseerrApiKey);
+        var tmdbId = await JellyseerrStatus.FindTmdbIdAsync(client, type, imdbId, title).ConfigureAwait(false);
+        var status = tmdbId is { } id ? await JellyseerrStatus.GetMediaStatusAsync(client, type, id).ConfigureAwait(false) : null;
+        var (name, description) = JellyseerrStatus.Describe(status);
+        return [new { url = requestUrl, name, description }];
+    }
+
     [HttpGet("stream/movie/tt{imdbId}.json")]
     public async Task<IActionResult> GetStreamImdbMovie(
         [ConfigFromBase64Json] ConfigModel config,
@@ -442,13 +453,8 @@ public class AddonController : ControllerBase
                 var title = await GetTitleFromCinemeta(imdbId, "movie").ConfigureAwait(false);
                 if (!string.IsNullOrWhiteSpace(title))
                 {
-                    var baseUrl = GetBaseUrl(config.PublicBaseUrl);
-                    var requestUrl = $"{baseUrl}/jelliomax/{Request.RouteValues["config"]}/jellyseerr?type=movie&imdbId=tt{imdbId}&title={Uri.EscapeDataString(title)}";
-                    var streams = new[]
-                    {
-                        new { url = requestUrl, name = "📥 Request via Jellyseerr", description = "Click to send request to Jellyseerr" }
-                    };
-                    return Ok(new { streams });
+                    var requestUrl = $"{GetBaseUrl(config.PublicBaseUrl)}/jelliomax/{Request.RouteValues["config"]}/jellyseerr?type=movie&imdbId=tt{imdbId}&title={Uri.EscapeDataString(title)}";
+                    return Ok(new { streams = await JellyseerrStreamsAsync(config, "movie", $"tt{imdbId}", title, requestUrl).ConfigureAwait(false) });
                 }
             }
 
@@ -481,13 +487,8 @@ public class AddonController : ControllerBase
                 var title = await GetTitleFromCinemeta(imdbId, "tv").ConfigureAwait(false);
                 if (!string.IsNullOrWhiteSpace(title))
                 {
-                    var baseUrl = GetBaseUrl(config.PublicBaseUrl);
-                    var requestUrl = $"{baseUrl}/jelliomax/{Request.RouteValues["config"]}/jellyseerr?type=tv&imdbId=tt{imdbId}&title={Uri.EscapeDataString(title)}&season={seasonNum}&episode={episodeNum}";
-                    var streams = new[]
-                    {
-                        new { url = requestUrl, name = "📥 Request via Jellyseerr", description = "Click to send request to Jellyseerr" }
-                    };
-                    return Ok(new { streams });
+                    var requestUrl = $"{GetBaseUrl(config.PublicBaseUrl)}/jelliomax/{Request.RouteValues["config"]}/jellyseerr?type=tv&imdbId=tt{imdbId}&title={Uri.EscapeDataString(title)}&season={seasonNum}&episode={episodeNum}";
+                    return Ok(new { streams = await JellyseerrStreamsAsync(config, "tv", $"tt{imdbId}", title, requestUrl).ConfigureAwait(false) });
                 }
             }
 
