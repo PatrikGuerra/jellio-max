@@ -11,7 +11,7 @@ describe('Header', () => {
     const link = screen.getByRole('link', { name: /github/i });
 
     expect(link.getAttribute('href')).toBe(
-      'https://github.com/PatrikGuerra/jellio-plus-plus',
+      'https://github.com/PatrikGuerra/jellio-max',
     );
     expect(link.getAttribute('target')).toBe('_blank');
     expect(link.getAttribute('rel')).toContain('noopener');

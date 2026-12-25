@@ -1,5 +1,5 @@
 # Jellio Max
-[![Release](https://img.shields.io/github/v/release/PatrikGuerra/jellio-plus-plus)](https://github.com/PatrikGuerra/jellio-plus-plus/releases)
+[![Release](https://img.shields.io/github/v/release/PatrikGuerra/jellio-max)](https://github.com/PatrikGuerra/jellio-max/releases)
 
 Stream your Jellyfin library directly in Stremio with seamless integration.
 
@@ -74,7 +74,7 @@ Enable the optional Jellyseerr functionality to be able to directly request medi
 
 ### Download
 
-[Download](https://github.com/PatrikGuerra/jellio-plus-plus/releases/latest) the most recent plugin zip from the releases page.
+[Download](https://github.com/PatrikGuerra/jellio-max/releases/latest) the most recent plugin zip from the releases page.
 
 NOTICE: **Jellyfin 12 or later is required**. On Jellyfin 10.11.x, use [Jellio++ v1.6.0](https://github.com/wujekbogdan/jellio-plus-plus/releases/tag/v1.6.0).
 
@@ -83,7 +83,7 @@ NOTICE: **Jellyfin 12 or later is required**. On Jellyfin 10.11.x, use [Jellio++
 NOTICE: Your Jellyfin instance needs to be reachable over HTTPS because Stremio requires HTTPS for addon URLs. You need an HTTPS tunnel such as Cloudflare Tunnel, Tailscale Funnel, ngrok, etc.
 
 1. Open Jellyfin Dashboard > Plugins > Manage Repositories
-2. Click "New Repository" and add "Jellio Max" for the name, and `https://raw.githubusercontent.com/PatrikGuerra/jellio-plus-plus/metadata/jellyfin-repo-manifest.json` for the repository url
+2. Click "New Repository" and add "Jellio Max" for the name, and `https://raw.githubusercontent.com/PatrikGuerra/jellio-max/metadata/jellyfin-repo-manifest.json` for the repository url
 3. Go back to Plugins, and under "All" find and install Jellio Max
 4. Restart Jellyfin
 5. Jellyfin Dashboard > Plugins > Installed > Jellio Max and then click "Settings"

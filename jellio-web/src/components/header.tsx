@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import { Github } from 'lucide-react';
 import { ThemeToggle } from '@/components/themeToggle.tsx';
 
-const repositoryUrl = 'https://github.com/PatrikGuerra/jellio-plus-plus';
+const repositoryUrl = 'https://github.com/PatrikGuerra/jellio-max';
 
 const Header: FC = () => {
   return (

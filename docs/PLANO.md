@@ -13,7 +13,7 @@ Existem quatro forks em cadeia, cada um sobre o anterior:
 | Jellio+++ | hexSB | Jellio++ v1.7 | ativo, v1.9.6.0 |
 | Jellio Direct | CXZP | Jellio+++ antigo | temporário, v1.2.0.0 |
 
-Este repositório é o fork do Jellio++ em `PatrikGuerra/jellio-plus-plus`.
+Este repositório é o fork do Jellio++ em `PatrikGuerra/jellio-max`.
 O branch `feat/original-file-stream` é o PR #41 enviado ao upstream. Ele cria a opção
 "Original file stream": uma entrada com o arquivo original, com todas as faixas de áudio e legenda.
 
@@ -64,7 +64,7 @@ Identidade que muda (todos os pontos achados com `git grep -i "jelliopp|jellio++
 | Textos | `header.tsx`, `faq.tsx`, `logsViewer.tsx`, `mocks/handlers.ts` | `<NAME>` |
 | Testes que citam o nome | `*Tests.cs`, `*.spec.ts(x)` | ajustar junto |
 | README | `README.md` | nome, instalação, créditos, URL do manifesto |
-| Manifesto do repositório | `release.yml` | aponta para `PatrikGuerra/jellio-plus-plus`, branch `metadata` |
+| Manifesto do repositório | `release.yml` | aponta para `PatrikGuerra/jellio-max`, branch `metadata` |
 
 Feito quando:
 
