@@ -3,6 +3,8 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>Jellyfin.Plugin.Jellio</RootNamespace>
+    <!-- Own DLL name: Jellyfin keys a plugin's config file and loaded types by it, so Jellio Max can sit next to Jellio++. -->
+    <AssemblyName>Jellyfin.Plugin.JellioMax</AssemblyName>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <Nullable>enable</Nullable>
