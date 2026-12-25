@@ -1,7 +1,7 @@
 using System.Text.Json;
 using Jellyfin.Extensions.Json;
 using Jellyfin.Plugin.Jellio.Catalogs;
-using Jellyfin.Plugin.Jellio.Configuration;
+using Jellyfin.Plugin.JellioMax.Configuration;
 using Jellyfin.Plugin.Jellio.Models;
 using Jellyfin.Plugin.Jellio.Streams;
 
