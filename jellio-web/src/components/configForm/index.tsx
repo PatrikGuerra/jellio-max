@@ -4,6 +4,10 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Save } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import {
+  SectionNav,
+  type SettingsSectionId,
+} from '@/components/configForm/SectionNav';
+import {
   LibrariesField,
   ServerNameField,
   JellyseerrFieldset,
@@ -30,6 +34,7 @@ interface Props {
 const ConfigForm: FC<Props> = ({ serverInfo }) => {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [active, setActive] = useState<SettingsSectionId>('general');
 
   const form = useForm({
     resolver: zodResolver(formSchema),
@@ -78,40 +83,58 @@ const ConfigForm: FC<Props> = ({ serverInfo }) => {
     }
   };
 
+  const section = (id: SettingsSectionId) =>
+    id === active ? 'space-y-2' : 'hidden';
+
   return (
     <Form {...form}>
-      <form className="space-y-2 p-2 rounded-lg border">
-        <ServerNameField form={form} />
-        <LibrariesField
-          form={form}
-          serverName={serverName}
-          libraries={serverInfo.libraries}
-        />
-        <PublicBaseUrlField form={form} />
-        <DeliveryModeField form={form} />
-        <MaxResolutionField form={form} />
-        <TranscodingFieldset form={form} />
-        <EpisodeListField form={form} />
-        <JellyseerrFieldset form={form} />
-        <InstallUrlsContainer form={form} serverInfo={serverInfo} />
-        <div className="p-3">
-          <LogsViewer accessToken={serverInfo.accessToken} />
-        </div>
-        <div className="flex flex-col items-center justify-center gap-2 p-3">
-          <Button
-            type="button"
-            variant="outline"
-            className="w-full max-w-md"
-            onClick={() => void handleSaveToServer()}
-            disabled={saving}
-          >
-            <Save className="mr-2 h-4 w-4" />
-            {saved
-              ? 'Saved to Jellyfin!'
-              : saving
-                ? 'Saving...'
-                : 'Save Configuration to Jellyfin'}
-          </Button>
+      <form className="flex flex-col gap-3 rounded-lg border p-2 md:flex-row">
+        <SectionNav active={active} onSelect={setActive} />
+        <div className="min-w-0 flex-1 space-y-2">
+          <div className={section('general')}>
+            <ServerNameField form={form} />
+            <PublicBaseUrlField form={form} />
+          </div>
+          <div className={section('libraries')}>
+            <LibrariesField
+              form={form}
+              serverName={serverName}
+              libraries={serverInfo.libraries}
+            />
+          </div>
+          <div className={section('streams')}>
+            <DeliveryModeField form={form} />
+            <MaxResolutionField form={form} />
+            <TranscodingFieldset form={form} />
+          </div>
+          <div className={section('series')}>
+            <EpisodeListField form={form} />
+          </div>
+          <div className={section('jellyseerr')}>
+            <JellyseerrFieldset form={form} />
+          </div>
+          <div className={section('install')}>
+            <InstallUrlsContainer form={form} serverInfo={serverInfo} />
+          </div>
+          <div className={section('logs')}>
+            <LogsViewer accessToken={serverInfo.accessToken} />
+          </div>
+          <div className="sticky bottom-0 flex justify-center border-t bg-background p-3">
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full max-w-md"
+              onClick={() => void handleSaveToServer()}
+              disabled={saving}
+            >
+              <Save className="mr-2 h-4 w-4" />
+              {saved
+                ? 'Saved to Jellyfin!'
+                : saving
+                  ? 'Saving...'
+                  : 'Save Configuration to Jellyfin'}
+            </Button>
+          </div>
         </div>
       </form>
     </Form>
