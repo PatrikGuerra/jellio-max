@@ -8,9 +8,16 @@ Stream your Jellyfin library directly in Stremio with seamless integration.
 - [**Jellio**](https://github.com/vanchaxy/jellio) by [Vanchaxy](https://github.com/vanchaxy) - the original Jellyfin↔Stremio bridge.
 - [**Jellio+**](https://github.com/InfiniteAvenger/jellio-plus) by [InfiniteAvenger](https://github.com/InfiniteAvenger) - fork adding Jellyfin 10.11.x support.
 - [**Jellio++**](https://github.com/wujekbogdan/jellio-plus-plus) by [wujekbogdan](https://github.com/wujekbogdan) - adds Jellyfin 12 support, one stream entry per audio track, HLS streaming with proper seeking, OpenSubtitles hashes, public base URL support and Jellyfin subtitles.
-- **Jellio Max** - this fork. Adds an optional original file stream with every audio and subtitle track ([PR #41](https://github.com/wujekbogdan/jellio-plus-plus/pull/41)). It has its own plugin ID, addon ID and URLs (`/jelliomax/...`), so it installs next to Jellio++ without overwriting it.
+- **Jellio Max** - this fork, on top of the current Jellio++. Adds the original file stream with every audio and subtitle track ([PR #41](https://github.com/wujekbogdan/jellio-plus-plus/pull/41)), and rewrites the best ideas of the two forks below on Jellio++'s code. It has its own plugin ID, DLL, addon ID and URLs (`/jelliomax/...`), so it installs next to Jellio++ without overwriting it.
 
-**Install only one of them in Stremio.** If both addons are added, every catalog and stream shows up twice.
+Other forks this one took ideas from (no code was copied, each feature was rewritten):
+
+| Plugin | Author | What Jellio Max took from it |
+|---|---|---|
+| [Jellio+++](https://github.com/hexSB/jellio-plus-plus-plus) | [hexSB](https://github.com/hexSB) | video and audio transcoding modes, maximum bitrate, Jellyseerr request status, no duplicate requests |
+| [Jellio Direct](https://github.com/CXZP/jellio-direct) | [CXZP](https://github.com/CXZP) | stream delivery modes, maximum HLS resolution, catalog logos and backgrounds, plain-text descriptions, episodes that IMDb numbers differently, Episode list option, settings page with a side menu |
+
+**Install only one of them in Stremio.** If two of these addons are added, every catalog and stream shows up twice.
 
 ## Features
 
@@ -19,6 +26,25 @@ Stream your Jellyfin library directly in Stremio with seamless integration.
 - **Jellyseerr Integration** - Optional integration with Jellyseerr for content requests
 - **Multiple Formats** - Supports various video codecs and quality options.
 - **Original File Stream** - Optional stream with the untouched file, so the player can switch audio and subtitle tracks
+- **Stream Delivery Modes** - HLS only, original file + HLS, or original file only
+- **Transcoding Control** - Adaptive, always or never transcode, for video and audio separately, plus maximum resolution and bitrate for HLS
+- **Catalog Art** - Logos, backgrounds and plain-text descriptions in Stremio
+- **Jellyseerr Status** - Shows whether a request is pending, downloading or available, and never sends the same request twice
+- **Episode Matching** - Finds episodes that IMDb numbers differently from Jellyfin (specials, OVAs), or lists series with Jellyfin's own episode list
+
+## Settings
+
+The settings page has one section per topic. The Save button at the bottom saves every section.
+
+| General | Libraries |
+|---|---|
+| ![General settings](assets/settings-general.png) | ![Library settings](assets/settings-libraries.png) |
+| **Streams** | **Series** |
+| ![Stream settings](assets/settings-streams.png) | ![Series settings](assets/settings-series.png) |
+| **Jellyseerr** | **Install** |
+| ![Jellyseerr settings](assets/settings-jellyseerr.png) | ![Install links](assets/settings-install.png) |
+| **Logs** | |
+| ![Logs](assets/settings-logs.png) | |
 
 ## How it Works
 
@@ -48,7 +74,7 @@ Enable the optional Jellyseerr functionality to be able to directly request medi
 
 ### Download
 
-[Download](https://github.com/PatrikGuerra/jellio-plus-plus/releases/latest) the most recent `jellio_<version>.zip` from the releases page.
+[Download](https://github.com/PatrikGuerra/jellio-plus-plus/releases/latest) the most recent plugin zip from the releases page.
 
 NOTICE: **Jellyfin 12 or later is required**. On Jellyfin 10.11.x, use [Jellio++ v1.6.0](https://github.com/wujekbogdan/jellio-plus-plus/releases/tag/v1.6.0).
 
@@ -61,10 +87,11 @@ NOTICE: Your Jellyfin instance needs to be reachable over HTTPS because Stremio 
 3. Go back to Plugins, and under "All" find and install Jellio Max
 4. Restart Jellyfin
 5. Jellyfin Dashboard > Plugins > Installed > Jellio Max and then click "Settings"
-6. Select which libraries you want to be included in Stremio
-7. (Optional) Input your local Jellyseerr url (e.g. `http://192.168.0.105:5055`) and your Jellyseerr API key. Also include your Public URL for Jellyfin (e.g. `https://jellyfin.yourserver.com`)
-8. Click "Save Configuration for Jellyfin"
-9. Lastly, click "Install." Copy that link and paste it in your Stremio addons. You're all done!
+6. In **Libraries**, select which libraries you want to be included in Stremio
+7. In **General**, set your Public URL for Jellyfin (e.g. `https://jellyfin.yourserver.com`)
+8. (Optional) In **Streams** and **Series**, pick the stream delivery, transcoding and episode list. In **Jellyseerr**, input your local Jellyseerr url (e.g. `http://192.168.0.105:5055`) and your Jellyseerr API key
+9. Click "Save Configuration to Jellyfin"
+10. Lastly, open **Install** and click "Install", or copy that link and paste it in your Stremio addons. You're all done!
 
 ## Development
 
