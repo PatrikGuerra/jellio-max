@@ -8,4 +8,4 @@ description: |
 category: "General"
 owner: "PatrikGuerra"
 artifacts:
-  - "Jellyfin.Plugin.Jellio.dll"
+  - "Jellyfin.Plugin.JellioMax.dll"
