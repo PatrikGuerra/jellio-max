@@ -4,7 +4,8 @@ using System.Collections.ObjectModel;
 using Jellyfin.Plugin.Jellio.Streams;
 using MediaBrowser.Model.Plugins;
 
-namespace Jellyfin.Plugin.Jellio.Configuration;
+// Own namespace: Jellyfin caches its XML serializer by type name, so a name shared with Jellio++ breaks both plugins.
+namespace Jellyfin.Plugin.JellioMax.Configuration;
 
 public class PluginConfiguration : BasePluginConfiguration
 {

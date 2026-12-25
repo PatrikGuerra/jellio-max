@@ -1,6 +1,6 @@
 using System.Xml.Serialization;
 using Jellyfin.Plugin.Jellio.Catalogs;
-using Jellyfin.Plugin.Jellio.Configuration;
+using Jellyfin.Plugin.JellioMax.Configuration;
 
 namespace Jellyfin.Plugin.Jellio.Tests.Configuration;
 

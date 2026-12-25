@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Serialization;
-using Jellyfin.Plugin.Jellio.Configuration;
+using Jellyfin.Plugin.JellioMax.Configuration;
 using Jellyfin.Plugin.Jellio.Streams;
 
 namespace Jellyfin.Plugin.Jellio.Models;

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net.Mime;
 using System.Reflection;
-using Jellyfin.Plugin.Jellio.Configuration;
+using Jellyfin.Plugin.JellioMax.Configuration;
 using Jellyfin.Plugin.Jellio.Helpers;
 using Jellyfin.Plugin.Jellio.Models;
 using MediaBrowser.Controller;
