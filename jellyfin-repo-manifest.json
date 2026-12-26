@@ -9,6 +9,14 @@
         "imageUrl":  "",
         "versions":  [
                          {
+                             "version":  "1.0.1.0",
+                             "changelog":  "Security fixes. Update from v1.0.0.\n\n- **Jellyseerr API key:** the first 8 characters of the key were written to the log page. They are not any more.\n- **Jellyfin access token:** stream URLs in the log page carried the user\u0027s access token (`ApiKey=...`). The log now shows `ApiKey=***`, for every message.\n- The link to GitHub on the settings page points to the renamed repository.\n\nIf you ran v1.0.0, restart Jellyfin to clear the old log entries, which are kept only in memory.\n",
+                             "targetAbi":  "12.0.0.0",
+                             "sourceUrl":  "https://github.com/PatrikGuerra/jellio-max/releases/download/v1.0.1/jellio-max_1.0.1.0.zip",
+                             "checksum":  "a406733cf9bab5971f358b85c707ba80",
+                             "timestamp":  "2026-12-26T18:17:48Z"
+                         },
+                         {
                              "version":  "1.0.0.0",
                              "changelog":  "First release of **Jellio Max**, a fork of [Jellio++](https://github.com/wujekbogdan/jellio-plus-plus) 1.8.1.\n\nIt has its own plugin ID, DLL (`Jellyfin.Plugin.JellioMax.dll`), addon ID and URLs (`/jelliomax/...`), so it installs next to Jellio++. Install only one of them in Stremio, or every catalog shows up twice.\n\n## What\u0027s new compared with Jellio++\n\n- **Original file stream** with every audio and subtitle track ([PR #41](https://github.com/wujekbogdan/jellio-plus-plus/pull/41)).\n- **Stream delivery**: HLS only (default), original file + HLS, or original file only.\n- **Maximum HLS resolution**: 4K, 1440p, 1080p or 720p.\n- **Transcoding**: Adaptive (default), always or never, for video and audio separately, and a maximum video bitrate.\n- **Catalog art**: logos, backgrounds and plain-text descriptions.\n- **Jellyseerr status**: requested, downloading, available, and no duplicate requests.\n- **Episode matching**: episodes that IMDb numbers differently are found by air date or title, and an \"Episode list\" option shows series with Jellyfin\u0027s own seasons.\n- **New settings page** with a side menu and a link to this repository.\n\nIdeas came from [Jellio+++](https://github.com/hexSB/jellio-plus-plus-plus) by hexSB and [Jellio Direct](https://github.com/CXZP/jellio-direct) by CXZP. Each feature was rewritten on Jellio++\u0027s code.\n\nRequires Jellyfin 12.\n",
                              "targetAbi":  "12.0.0.0",
