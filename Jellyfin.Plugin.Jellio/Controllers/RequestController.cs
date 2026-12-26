@@ -59,7 +59,7 @@ public class RequestController : ControllerBase
         if (!string.IsNullOrWhiteSpace(apiKey))
         {
             // API keys from the config are stored in plain text, use directly
-            var msg = $"[Jellyseerr] Using API key: {apiKey.Substring(0, Math.Min(8, apiKey.Length))}... (length: {apiKey.Length})";
+            var msg = $"[Jellyseerr] API key is set (length: {apiKey.Length})";
             Console.WriteLine(msg);
             LogBuffer.AddLog(msg, LogLevel.Info);
             client.DefaultRequestHeaders.Add("X-Api-Key", apiKey);
