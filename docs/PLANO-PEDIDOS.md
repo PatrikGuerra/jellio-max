@@ -1,0 +1,126 @@
+# Plano: atender os PRs e pedidos abertos do upstream
+
+Fonte: PRs e issues abertos em [wujekbogdan/jellio-plus-plus](https://github.com/wujekbogdan/jellio-plus-plus), lidos em 2026-12-27.
+Este plano diz o que falta no Jellio Max (v1.0.1) para cobrir cada pedido. Nada aqui foi feito ainda.
+
+## Estado hoje
+
+| Pedido | Situação no Jellio Max |
+|---|---|
+| PR #41 arquivo original | feito |
+| Issue #12 transcodifica o que a TV toca | feito (arquivo original, "Never transcode") |
+| Issue #38 lista de episódios do Jellyfin | feito em parte (opção "Episode list"); falta arquivo com 2 episódios |
+| PR #21 e PR #17 direct play | feito em parte (é opção, não é o padrão) |
+| PR #14 HDR e descrição do direct play | feito em parte (falta a descrição com codec e HDR) |
+| Issue #16 Nuvio TV | não testado |
+| Issue #36 legendas `mov_text` | falta |
+| Issue #40 tela em branco com biblioteca mista | falta |
+| Issue #39 um stream só / áudio preferido | falta |
+| Issue #35 perfil do Radarr/Sonarr | falta |
+
+## Ordem de trabalho
+
+Uma branch por item, cada uma sobre a anterior, com testes. Mesma regra da fase 3 do `docs/PLANO.md`.
+
+| # | Item | Esforço | Risco |
+|---|---|---|---|
+| 1 | Legendas `mov_text` (#36) | pequeno | médio: a 1ª conversão demora |
+| 2 | Biblioteca mista (#40) | médio | médio: muda o manifesto |
+| 3 | Episódio com 2 números (#38) | pequeno | baixo |
+| 4 | Menos streams / áudio preferido (#39) | médio | baixo |
+| 5 | Descrição e HDR no arquivo original (#14) | pequeno | baixo |
+| 6 | Perfil do Radarr/Sonarr pelo Jellyseerr (#35) | grande | médio: depende da API do Jellyseerr |
+| 7 | Testes de player e `notWebReady` (#16, #21, #17) | médio | decide o padrão |
+
+Os itens 1 a 5 não dependem uns dos outros. O item 7 deve vir antes de mexer no padrão.
+
+## 1. Legendas `mov_text` (#36)
+
+- **Problema:** `Subtitles/SubtitleFormats.cs` só entrega `subrip`, `webvtt`, `ass` e `ssa`. Faixas `mov_text` de MP4 ficam fora da lista.
+- **Mudança:** mapear `mov_text` para `SubtitleFormat.Srt`. O Jellyfin converte quando a URL pede `Stream.srt`.
+- **Teste:** unitário em `SubtitleFormats`. Real: um MP4 com `mov_text` no Pi.
+- **Risco:** a 1ª conversão de um arquivo grande levou 44 s no relato da issue. O Stremio pode desistir antes. Medir no Pi.
+  Se for lento: limitar o número de faixas `mov_text` entregues (o exemplo tem 41) e entregar só as dos idiomas preferidos.
+
+## 2. Biblioteca mista (#40)
+
+- **Problema:** dois pontos excluem a biblioteca mista.
+  - Servidor: `Helpers/LibraryHelper.cs` só aceita `tvshows` e `movies`. Uma biblioteca mista tem `CollectionType` vazio.
+  - Tela: `jellio-web/src/services/backendService.ts` exige `CollectionType: z.string()`. Com valor vazio o parser falha e a tela fica em branco.
+- **Mudança:**
+  1. Tela: aceitar `CollectionType` nulo (`z.string().nullish()`) e mostrar "Mixed".
+  2. Servidor: incluir pastas sem tipo. No manifesto, uma biblioteca mista gera **2 catálogos** (filmes e séries) sobre a mesma pasta.
+  3. No catálogo, filtrar por `IncludeItemTypes` (`Movie` ou `Series`) em vez de pelo tipo da pasta.
+  4. Ordem de catálogo: vale para os dois catálogos da mesma biblioteca.
+- **Teste:** unitário do manifesto com biblioteca mista. Real: criar uma biblioteca mista no Pi e abrir a tela.
+- **Risco:** o `GUID` do catálogo hoje é o da biblioteca. Dois catálogos com o mesmo GUID precisam de sufixo (`:movie`, `:series`) e isso muda as rotas. Testar a URL antiga de quem já instalou.
+
+## 3. Arquivo com 2 episódios (#38)
+
+- **Problema:** `Library/ItemResolver.cs` acha o episódio por `IndexNumber == N`. Um arquivo "Episódios 2-3" tem `IndexNumber=2` e `IndexNumberEnd=3`, então o episódio 3 não é achado.
+- **Mudança:** buscar por temporada, e filtrar na memória `IndexNumber <= N <= (IndexNumberEnd ?? IndexNumber)`.
+  No modo "Episode list = Jellyfin", o `meta` deve listar os dois números apontando para o mesmo arquivo.
+- **Teste:** unitário do filtro. Real: juntar 2 episódios de teste no Pi.
+- **Risco:** a duração do vídeo fica o dobro do episódio. O Stremio marca como assistido o episódio que pediu, não os dois.
+
+## 4. Menos streams e áudio preferido (#39)
+
+- **Problema:** hoje há uma entrada por faixa de áudio (`Streams/AudioTrackSelection.cs`). Clientes como o AIOStreams mostram todas.
+- **Mudança:** nova opção "Entradas por fonte":
+  - Uma por faixa de áudio (padrão de hoje).
+  - Só as faixas dos idiomas preferidos. Se nenhuma combinar, cai para a faixa padrão do arquivo.
+  - Uma só, com a faixa padrão.
+- **Config:** `AudioEntries` (enum) e `PreferredAudioLanguages` (lista de códigos ISO, como `eng`, `por`). Campo de texto na seção **Streams**.
+- **Teste:** unitário em `AudioTrackSelection` com 4 faixas (o caso da issue).
+- **Risco:** o arquivo original (PR #41) não é afetado, ele já é um só.
+
+## 5. Descrição e HDR no arquivo original (#14)
+
+- **Problema:** a entrada do arquivo original diz só "Original file · all audio and subtitle tracks". No PR #14, ela mostra codec, resolução, bitrate, HDR e áudio.
+- **Mudança:** criar `StreamLabelFormatter` (o nome vem do PR #14, o código será nosso) que monta a descrição, por exemplo `HEVC · 2160p · HDR10 · 45 Mbps · TrueHD 7.1`.
+  Para fontes HDR, a entrada HLS ganha o sufixo "(SDR)" para ninguém tocar sem querer.
+  Log por fonte: codec e faixa de HDR (como no PR #14).
+- **Teste:** unitário com fontes H.264 SDR, HEVC HDR10 e Dolby Vision.
+- **Risco:** o `Stream.description` aceita várias linhas no Stremio, mas alguns clientes cortam. Manter a 1ª linha curta.
+
+## 6. Perfil do Radarr/Sonarr pelo Jellyseerr (#35)
+
+- **Problema:** o pedido ao Jellyseerr não manda perfil, então vale o padrão do servidor. Quem tem perfis de 1080p e de 4K não escolhe.
+- **Mudança:**
+  1. Tela, seção **Jellyseerr**: botão "Buscar perfis". O servidor chama `GET /api/v1/settings/radarr` e `/sonarr` no Jellyseerr e devolve servidores e perfis.
+  2. Config: um servidor e um perfil por tipo (filme, série), mais a pasta raiz.
+  3. `RequestController`: mandar `serverId`, `profileId` e `rootFolder` no `POST /api/v1/request`.
+  4. Opcional: duas entradas de pedido, "Pedir em 1080p" e "Pedir em 4K" (o Jellyseerr tem `is4k`).
+- **Teste:** unitário do corpo do pedido. Real: só com um Jellyseerr de verdade. **Hoje não há um no Pi.**
+- **Risco:** é o item mais incerto. Eu conheço a API de cabeça, então o 1º passo é ler a documentação do Jellyseerr da versão instalada.
+  O status do pedido (item 3.5 da fase 3) deve continuar valendo com mais de um servidor.
+
+## 7. Testes de player e o valor de `notWebReady` (#16, #21, #17)
+
+- **Pergunta 1:** o Nuvio TV toca o arquivo original? A issue #16 falhou porque o player não detectou o HLS. A URL direta deve funcionar, mas ninguém testou.
+- **Pergunta 2:** com `notWebReady: true` (como está hoje na entrada do arquivo original), o Stremio abre um player externo? O PR #21 diz que sim, e nesse caso as legendas do addon não aparecem.
+- **Teste:** uma tabela com 4 linhas.
+
+| Player | Tocou? | Trocou o áudio? | Legenda do addon? |
+|---|---|---|---|
+| Stremio 5, PC | | | |
+| Stremio, Mibox | | | |
+| Nuvio TV | | | |
+| Stremio Web | | | |
+
+- **Decisão que depende do resultado:**
+  - Se `notWebReady: false` funcionar em todos, trocar o valor da entrada do arquivo original.
+  - Se só alguns tocarem, deixar como opção.
+  - **Padrão de entrega:** hoje é "HLS only". Os PRs #21 e #17 pedem direct play como padrão. Só mudar se os 4 players tocarem. Decisão sua.
+
+## O que não vou fazer
+
+- Trocar o HLS por direct play à força (PR #21 e #17 fazem isso). Muitos aparelhos não tocam o arquivo direto.
+- Copiar código dos PRs. Eles têm conflito com o upstream e cada item aqui é reescrito sobre a nossa base.
+
+## Depois de cada item
+
+1. `dotnet test`, `npm test`, `npm run lint`, `npm run build`.
+2. Instalar no Pi pelo repositório de plugins e rodar o teste de séries e filmes.
+3. Uma release nova (v1.1.0 para o item 1 ao 5, v1.2.0 se o item 6 entrar).
+4. Atualizar o README e os prints, se a tela mudou.
