@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Save } from 'lucide-react';
 import { useForm } from 'react-hook-form';
+import { AdvancedSettings } from '@/components/configForm/AdvancedSettings';
 import {
   SectionNav,
   type SettingsSectionId,
@@ -105,7 +106,9 @@ const ConfigForm: FC<Props> = ({ serverInfo }) => {
           <div className={section('streams')}>
             <DeliveryModeField form={form} />
             <MaxResolutionField form={form} />
-            <TranscodingFieldset form={form} />
+            <AdvancedSettings>
+              <TranscodingFieldset form={form} />
+            </AdvancedSettings>
           </div>
           <div className={section('series')}>
             <EpisodeListField form={form} />
