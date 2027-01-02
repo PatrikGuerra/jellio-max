@@ -9,6 +9,14 @@
         "imageUrl":  "",
         "versions":  [
                          {
+                             "version":  "1.2.0.0",
+                             "changelog":  "Three additions, two of them asked for in upstream issues. Update from v1.1.0.\n\n- **Subtitles of MP4 files.** Text subtitles of MP4 files (`mov_text`) are now offered to Stremio. Jellyfin converts them to SRT when Stremio asks. ([upstream #36](https://github.com/wujekbogdan/jellio-plus-plus/issues/36))\n- **Subtitle languages.** New settings to choose the preferred languages (for example `por, eng`), what to do when none matches, and the most subtitles per video. With the default settings nothing changes.\n- **Libraries with mixed content.** A library with movies and series together now shows up in the settings page, and gives a movie catalog and a series catalog. Before, the settings page stayed blank. ([upstream #40](https://github.com/wujekbogdan/jellio-plus-plus/issues/40))\n- The transcoding settings moved under an **Advanced** block in the Streams section.\n\nRequires Jellyfin 12.\n",
+                             "targetAbi":  "12.0.0.0",
+                             "sourceUrl":  "https://github.com/PatrikGuerra/jellio-max/releases/download/v1.2.0/jellio-max_1.2.0.0.zip",
+                             "checksum":  "b9dd816937d72833392b38a94791599e",
+                             "timestamp":  "2027-01-02T03:30:11Z"
+                         },
+                         {
                              "version":  "1.1.0.0",
                              "changelog":  "Two small additions, both asked for in upstream issues. Update from v1.0.1.\n\n- **Files with two episodes.** A file named \"Episodes 2-3\" now answers for episode 3 as well as episode 2. Before, asking for episode 3 found nothing. ([upstream #38](https://github.com/wujekbogdan/jellio-plus-plus/issues/38))\n- **A description on the \"Original file\" entry.** It now shows what the file is, for example `HEVC · 2160p · HDR10 · 45 Mbps`, and how many audio and subtitle tracks it has. The log line of each source also tells the video codec and HDR type. (related to [upstream #12](https://github.com/wujekbogdan/jellio-plus-plus/issues/12) and [PR #14](https://github.com/wujekbogdan/jellio-plus-plus/pull/14))\n\nRequires Jellyfin 12.\n",
                              "targetAbi":  "12.0.0.0",
