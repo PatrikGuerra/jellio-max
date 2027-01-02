@@ -30,6 +30,8 @@ Other forks this one took ideas from (no code was copied, each feature was rewri
 - **Transcoding Control** - Adaptive, always or never transcode, for video and audio separately, plus maximum resolution and bitrate for HLS
 - **Catalog Art** - Logos, backgrounds and plain-text descriptions in Stremio
 - **Jellyseerr Status** - Shows whether a request is pending, downloading or available, and never sends the same request twice
+- **Subtitle Control** - Offers the subtitles of MP4 files (`mov_text`), and lets you pick the languages, the order and the most subtitles per video
+- **Mixed Libraries** - Libraries with movies and series together get a movie catalog and a series catalog
 - **Episode Matching** - Finds episodes that IMDb numbers differently from Jellyfin (specials, OVAs), files that hold two episodes ("Episodes 2-3"), or lists series with Jellyfin's own episode list
 
 ## Settings
@@ -64,7 +66,13 @@ Pick "Stream delivery" in the plugin settings:
 
 "Episode list" picks where series get their episodes. Cinemeta (default) uses IMDb's list, so other Stremio addons keep working with your series, and episodes that IMDb numbers differently from Jellyfin (specials, OVAs) are still found by air date or title. Jellyfin shows your own seasons, numbering and thumbnails, but other addons do not recognize those series.
 
-"Transcoding" sets the video and the audio to Adaptive (default: copy when Stremio can decode the stream, transcode otherwise), Always transcode, or Never transcode (copy everything, so a player that cannot decode it fails). "Maximum video bitrate" transcodes video above that bitrate; 0 means no limit. These settings apply to the HLS streams only.
+"Subtitles" controls the subtitle list that Stremio shows:
+- **Offer subtitles of MP4 files** (on by default): the text subtitles of MP4 files (`mov_text`) are converted to SRT by Jellyfin when Stremio asks. The first request for a big file can take some time.
+- **Preferred languages**: codes separated by commas, in the order you want, for example `por, eng`. `pt-BR` and `en` work too. Empty means every language. Only subtitles in these languages are offered.
+- **Offer every subtitle when none matches** (on by default): turn it off to offer nothing when the file has none of your languages.
+- **Most subtitles per video**: 0 means no limit.
+
+"Transcoding" (under **Advanced** in the Streams section) sets the video and the audio to Adaptive (default: copy when Stremio can decode the stream, transcode otherwise), Always transcode, or Never transcode (copy everything, so a player that cannot decode it fails). "Maximum video bitrate" transcodes video above that bitrate; 0 means no limit. These settings apply to the HLS streams only.
 
 ### Jellyseerr Integration
 

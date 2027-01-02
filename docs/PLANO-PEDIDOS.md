@@ -3,7 +3,7 @@
 Fonte: PRs e issues abertos em [wujekbogdan/jellio-plus-plus](https://github.com/wujekbogdan/jellio-plus-plus), lidos em 2026-12-27.
 Este plano diz o que falta no Jellio Max para cobrir cada pedido.
 
-**Atualizado em 2026-12-28.** Versão atual: [v1.1.0](https://github.com/PatrikGuerra/jellio-max/releases/tag/v1.1.0). Feitos: itens 3 e 5. Faltam: itens 1, 2, 4, 6 e 7.
+**Atualizado em 2026-12-28.** Versão atual: [v1.2.0](https://github.com/PatrikGuerra/jellio-max/releases/tag/v1.2.0). Feitos: itens 1, 2, 3 e 5. Faltam: itens 4, 6 e 7.
 
 ## Estado hoje
 
@@ -15,8 +15,8 @@ Este plano diz o que falta no Jellio Max para cobrir cada pedido.
 | PR #21 e PR #17 direct play | feito em parte: é opção, não é o padrão. Depende do item 7. |
 | PR #14 HDR e descrição do direct play | feito em parte (v1.1.0): descrição com codec, resolução, HDR e bitrate, e log por fonte. Falta o aviso "(SDR)" nas entradas HLS. |
 | Issue #16 Nuvio TV | não testado (item 7) |
-| Issue #36 legendas `mov_text` | falta (item 1) |
-| Issue #40 tela em branco com biblioteca mista | falta (item 2) |
+| Issue #36 legendas `mov_text` | feito (v1.2.0): conversão de `mov_text`, idiomas preferidos e limite. Só testei no Pi com arquivo de teste. |
+| Issue #40 tela em branco com biblioteca mista | feito (v1.2.0): a tela aceita biblioteca sem tipo e o manifesto dá 2 catálogos. |
 | Issue #39 um stream só / áudio preferido | falta (item 4) |
 | Issue #35 perfil do Radarr/Sonarr | falta (item 6) |
 
@@ -29,7 +29,7 @@ Comentários já postados nas issues do upstream, em inglês e sem pressão, diz
 | [#38](https://github.com/wujekbogdan/jellio-plus-plus/issues/38) | [comentário](https://github.com/wujekbogdan/jellio-plus-plus/issues/38#issuecomment-8297350195): Episode list, arquivo com 2 episódios |
 | [#12](https://github.com/wujekbogdan/jellio-plus-plus/issues/12) | [comentário](https://github.com/wujekbogdan/jellio-plus-plus/issues/12#issuecomment-8297350481): entrada do arquivo original e sua descrição |
 
-Regra para os próximos: comentar só depois de existir uma release com o recurso, dizer o que foi testado e o que não foi, e oferecer mandar como PR para o Jellio++. Quando o item 1 (#36), o 2 (#40) ou o 4 (#39) sair, comentar na issue respectiva.
+Regra para os próximos: comentar só depois de existir uma release com o recurso, dizer o que foi testado e o que não foi, e oferecer mandar como PR para o Jellio++. Ainda sem comentário: #36 (legendas) e #40 (biblioteca mista), que saíram na v1.2.0. Quando o item 4 (#39) sair, comentar nela também.
 
 ## Ordem de trabalho
 
@@ -37,8 +37,8 @@ Uma branch por item, cada uma sobre a anterior, com testes. Mesma regra da fase 
 
 | # | Item | Esforço | Situação |
 |---|---|---|---|
-| 1 | Legendas: `mov_text` e legendas preferidas (#36) | médio | **falta.** Risco: a 1ª conversão demora. |
-| 2 | Biblioteca mista (#40) | médio | **falta.** Risco: muda o manifesto. |
+| 1 | Legendas: `mov_text` e legendas preferidas (#36) | médio | **feito na v1.2.0.** Regra final: havendo idioma preferido, só as faixas dele são oferecidas; sem nenhuma, vale "oferecer todas" ou "nenhuma". |
+| 2 | Biblioteca mista (#40) | médio | **feito na v1.2.0.** Os dois catálogos usam o mesmo ID com tipos diferentes, então nenhuma URL antiga mudou. |
 | 3 | Arquivo com 2 episódios (#38) | pequeno | **feito na v1.1.0.** A lista do modo Jellyfin continua com 1 linha por arquivo. |
 | 4 | Menos streams / áudio preferido (#39) | médio | **falta.** Vem depois do item 1. |
 | 5 | Descrição e HDR no arquivo original (#14) | pequeno | **feito na v1.1.0**, sem o sufixo "(SDR)" nas entradas HLS: não consegui provar quando o Jellyfin converte o HDR. |
@@ -49,9 +49,9 @@ O item 4 usa os apelidos de idioma do item 1, então vem depois dele. O item 7 d
 
 ## Próximo passo sugerido
 
-1. Item 7 (testes de player), porque é só teste e decide se o padrão muda.
-2. Item 1 (legendas), por ser o pedido com issue aberta e reprodução conhecida.
-3. Item 2 (biblioteca mista), por deixar a tela em branco, que é o pior sintoma.
+1. Item 7 (testes de player), porque é só teste e decide se o padrão muda. Precisa de você na frente do Stremio.
+2. Item 4 (um stream só / áudio preferido), que reaproveita os apelidos de idioma do item 1.
+3. Item 6 (perfil do Radarr/Sonarr), só depois de ter um Jellyseerr para testar.
 ## 1. Legendas: `mov_text` e legendas preferidas (#36)
 
 ### Como funciona hoje

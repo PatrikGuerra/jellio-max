@@ -73,6 +73,27 @@ describe('toServerConfig', () => {
     ).toBe('Jellyfin');
   });
 
+  it('should keep every subtitle unless a language or a limit is chosen', () => {
+    const base = { serverName: 'srv', libraries: [] };
+
+    expect(toServerConfig(base)).toMatchObject({
+      convertMovTextSubtitles: true,
+      preferredSubtitleLanguages: '',
+      showAllSubtitlesWhenNoneMatch: true,
+      maxSubtitles: 0,
+    });
+    expect(
+      toServerConfig({
+        ...base,
+        preferredSubtitleLanguages: ' por, eng ',
+        maxSubtitles: 5,
+      }),
+    ).toMatchObject({
+      preferredSubtitleLanguages: 'por, eng',
+      maxSubtitles: 5,
+    });
+  });
+
   it('should send the sort order chosen for every library, also for disabled ones', () => {
     const serverConfig = toServerConfig({
       serverName: 'srv',

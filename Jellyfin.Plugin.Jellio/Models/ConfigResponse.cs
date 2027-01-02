@@ -19,6 +19,10 @@ public record ConfigResponse(
     [property: JsonPropertyName("audioTranscodeMode")] TranscodeMode AudioTranscodeMode,
     [property: JsonPropertyName("maxBitrateMbps")] int MaxBitrateMbps,
     [property: JsonPropertyName("episodeList")] EpisodeListSource EpisodeList,
+    [property: JsonPropertyName("convertMovTextSubtitles")] bool ConvertMovTextSubtitles,
+    [property: JsonPropertyName("preferredSubtitleLanguages")] string PreferredSubtitleLanguages,
+    [property: JsonPropertyName("showAllSubtitlesWhenNoneMatch")] bool ShowAllSubtitlesWhenNoneMatch,
+    [property: JsonPropertyName("maxSubtitles")] int MaxSubtitles,
     [property: JsonPropertyName("selectedLibraries")] IReadOnlyList<Guid> SelectedLibraries,
     [property: JsonPropertyName("catalogSortOrders")] IReadOnlyList<CatalogSortOrderDto> CatalogSortOrders)
 {
@@ -34,6 +38,10 @@ public record ConfigResponse(
             config.AudioTranscodeMode,
             config.MaxBitrateMbps,
             config.EpisodeList,
+            config.ConvertMovTextSubtitles,
+            config.PreferredSubtitleLanguages,
+            config.ShowAllSubtitlesWhenNoneMatch,
+            config.MaxSubtitles,
             config.SelectedLibraries,
             config.CatalogSortOrders.Select(stored => new CatalogSortOrderDto(stored.LibraryId, stored.SortOrder)).ToList());
 }

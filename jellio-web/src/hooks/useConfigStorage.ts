@@ -113,6 +113,27 @@ export const useConfigStorage = (
           if (serverConfig.maxBitrateMbps !== undefined) {
             form.setValue('maxBitrateMbps', serverConfig.maxBitrateMbps);
           }
+          if (serverConfig.convertMovTextSubtitles !== undefined) {
+            form.setValue(
+              'convertMovTextSubtitles',
+              serverConfig.convertMovTextSubtitles,
+            );
+          }
+          if (serverConfig.preferredSubtitleLanguages !== undefined) {
+            form.setValue(
+              'preferredSubtitleLanguages',
+              serverConfig.preferredSubtitleLanguages,
+            );
+          }
+          if (serverConfig.showAllSubtitlesWhenNoneMatch !== undefined) {
+            form.setValue(
+              'showAllSubtitlesWhenNoneMatch',
+              serverConfig.showAllSubtitlesWhenNoneMatch,
+            );
+          }
+          if (serverConfig.maxSubtitles !== undefined) {
+            form.setValue('maxSubtitles', serverConfig.maxSubtitles);
+          }
           if (serverConfig.episodeList) {
             form.setValue('episodeList', serverConfig.episodeList);
           }

@@ -6,3 +6,4 @@ export { DeliveryModeField } from './deliveryMode.tsx';
 export { EpisodeListField } from './episodeList.tsx';
 export { MaxResolutionField } from './maxResolution.tsx';
 export { TranscodingFieldset } from './transcoding.tsx';
+export { SubtitlesFieldset } from './subtitles.tsx';

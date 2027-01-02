@@ -20,7 +20,7 @@ public class ConfigResponseTests
             JellyseerrApiKey = "key",
             PublicBaseUrl = "https://jellyfin.example",
             DeliveryMode = DeliveryMode.DirectAndHls,
-            MaxResolution = MaxResolution.P1080, VideoTranscodeMode = TranscodeMode.Force, AudioTranscodeMode = TranscodeMode.No, MaxBitrateMbps = 12, EpisodeList = EpisodeListSource.Jellyfin,
+            MaxResolution = MaxResolution.P1080, VideoTranscodeMode = TranscodeMode.Force, AudioTranscodeMode = TranscodeMode.No, MaxBitrateMbps = 12, EpisodeList = EpisodeListSource.Jellyfin, ConvertMovTextSubtitles = false, PreferredSubtitleLanguages = "por, eng", ShowAllSubtitlesWhenNoneMatch = false, MaxSubtitles = 5,
             SelectedLibraries = [libraryId],
             CatalogSortOrders = { new LibraryCatalogSortOrder { LibraryId = libraryId, SortOrder = CatalogSortOrder.RecentlyAdded } },
         };
@@ -28,7 +28,7 @@ public class ConfigResponseTests
         var responseJson = JsonSerializer.Serialize(ConfigResponse.From(config), JsonDefaults.PascalCaseOptions);
 
         Assert.Equal(
-            """{"jellyseerrEnabled":true,"jellyseerrUrl":"https://jellyseerr.example","jellyseerrApiKey":"key","publicBaseUrl":"https://jellyfin.example","deliveryMode":"DirectAndHls","maxResolution":"P1080","videoTranscodeMode":"Force","audioTranscodeMode":"No","maxBitrateMbps":12,"episodeList":"Jellyfin","selectedLibraries":["0c4e0d4a7e1f4b5c9f3a2d6b8e1a5c7f"],"catalogSortOrders":[{"libraryId":"0c4e0d4a7e1f4b5c9f3a2d6b8e1a5c7f","sortOrder":"RecentlyAdded"}]}""",
+            """{"jellyseerrEnabled":true,"jellyseerrUrl":"https://jellyseerr.example","jellyseerrApiKey":"key","publicBaseUrl":"https://jellyfin.example","deliveryMode":"DirectAndHls","maxResolution":"P1080","videoTranscodeMode":"Force","audioTranscodeMode":"No","maxBitrateMbps":12,"episodeList":"Jellyfin","convertMovTextSubtitles":false,"preferredSubtitleLanguages":"por, eng","showAllSubtitlesWhenNoneMatch":false,"maxSubtitles":5,"selectedLibraries":["0c4e0d4a7e1f4b5c9f3a2d6b8e1a5c7f"],"catalogSortOrders":[{"libraryId":"0c4e0d4a7e1f4b5c9f3a2d6b8e1a5c7f","sortOrder":"RecentlyAdded"}]}""",
             responseJson);
     }
 }

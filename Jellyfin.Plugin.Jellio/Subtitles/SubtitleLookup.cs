@@ -22,6 +22,6 @@ internal sealed class SubtitleLookup(ItemResolver itemResolver, IDtoService dtoS
             .SelectMany(dto => (dto.MediaSources ?? []).Select(source => new TitleVersion(dto.Id, source)))
             .ToList();
 
-        return SubtitleSelection.For(new SubtitleRequest(versions, playingFile));
+        return SubtitleSelection.For(new SubtitleRequest(versions, playingFile), Plugin.Instance?.Configuration.ToSubtitlePreferences());
     }
 }

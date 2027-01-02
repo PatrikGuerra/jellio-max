@@ -5,8 +5,10 @@ namespace Jellyfin.Plugin.Jellio.Subtitles;
 /// </summary>
 internal static class SubtitleFormats
 {
-    public static SubtitleFormat? ToDeliver(string? codec) => codec?.ToLowerInvariant() switch
+    // mov_text is the text subtitle of MP4 files. Jellyfin converts it when the URL asks for SRT.
+    public static SubtitleFormat? ToDeliver(string? codec, bool convertMovText = true) => codec?.ToLowerInvariant() switch
     {
+        "mov_text" when convertMovText => SubtitleFormat.Srt,
         "subrip" or "srt" => SubtitleFormat.Srt,
         "webvtt" or "vtt" => SubtitleFormat.Vtt,
         "ass" => SubtitleFormat.Ass,

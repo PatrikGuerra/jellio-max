@@ -17,6 +17,10 @@ export const toServerConfig = (values: ConfigFormType) => ({
   audioTranscodeMode: values.audioTranscodeMode ?? defaultTranscodeMode,
   maxBitrateMbps: values.maxBitrateMbps ?? 0,
   episodeList: values.episodeList ?? defaultEpisodeList,
+  convertMovTextSubtitles: values.convertMovTextSubtitles ?? true,
+  preferredSubtitleLanguages: (values.preferredSubtitleLanguages ?? '').trim(),
+  showAllSubtitlesWhenNoneMatch: values.showAllSubtitlesWhenNoneMatch ?? true,
+  maxSubtitles: values.maxSubtitles ?? 0,
   selectedLibraries: values.libraries.map((library) =>
     library.key.replace(/-/g, ''),
   ),

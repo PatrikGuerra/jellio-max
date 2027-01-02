@@ -19,6 +19,10 @@ public class SaveConfigRequest
     public TranscodeMode AudioTranscodeMode { get; set; }
     public int MaxBitrateMbps { get; set; }
     public EpisodeListSource EpisodeList { get; set; }
+    public bool ConvertMovTextSubtitles { get; set; } = true;
+    public string? PreferredSubtitleLanguages { get; set; }
+    public bool ShowAllSubtitlesWhenNoneMatch { get; set; } = true;
+    public int MaxSubtitles { get; set; }
     public List<string>? SelectedLibraries { get; set; }
     public IReadOnlyList<CatalogSortOrderDto>? CatalogSortOrders { get; init; }
 
@@ -35,6 +39,10 @@ public class SaveConfigRequest
             AudioTranscodeMode = AudioTranscodeMode,
             MaxBitrateMbps = Math.Max(0, MaxBitrateMbps),
             EpisodeList = EpisodeList,
+            ConvertMovTextSubtitles = ConvertMovTextSubtitles,
+            PreferredSubtitleLanguages = (PreferredSubtitleLanguages ?? string.Empty).Trim(),
+            ShowAllSubtitlesWhenNoneMatch = ShowAllSubtitlesWhenNoneMatch,
+            MaxSubtitles = Math.Max(0, MaxSubtitles),
             SelectedLibraries = (SelectedLibraries ?? [])
                 .Where(id => Guid.TryParse(id, out _))
                 .Select(Guid.Parse)

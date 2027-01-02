@@ -25,6 +25,10 @@ export const formSchema = z.object({
   audioTranscodeMode: z.enum(transcodeModes).default('Adaptive'),
   maxBitrateMbps: z.number().int().min(0).default(0),
   episodeList: z.enum(episodeLists).default('Cinemeta'),
+  convertMovTextSubtitles: z.boolean().default(true),
+  preferredSubtitleLanguages: z.string().default(''),
+  showAllSubtitlesWhenNoneMatch: z.boolean().default(true),
+  maxSubtitles: z.number().int().min(0).default(0),
 });
 
 export type ConfigFormType = z.input<typeof formSchema>;

@@ -15,6 +15,7 @@ import {
   PublicBaseUrlField,
   DeliveryModeField,
   EpisodeListField,
+  SubtitlesFieldset,
   MaxResolutionField,
   TranscodingFieldset,
 } from '@/components/configForm/fields';
@@ -53,6 +54,10 @@ const ConfigForm: FC<Props> = ({ serverInfo }) => {
       audioTranscodeMode: 'Adaptive',
       maxBitrateMbps: 0,
       episodeList: 'Cinemeta',
+      convertMovTextSubtitles: true,
+      preferredSubtitleLanguages: '',
+      showAllSubtitlesWhenNoneMatch: true,
+      maxSubtitles: 0,
     },
   });
 
@@ -106,6 +111,7 @@ const ConfigForm: FC<Props> = ({ serverInfo }) => {
           <div className={section('streams')}>
             <DeliveryModeField form={form} />
             <MaxResolutionField form={form} />
+            <SubtitlesFieldset form={form} />
             <AdvancedSettings>
               <TranscodingFieldset form={form} />
             </AdvancedSettings>

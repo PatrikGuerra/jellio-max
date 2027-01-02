@@ -70,6 +70,10 @@ export const saveConfigDataSchema = z.object({
   audioTranscodeMode: z.enum(transcodeModes).optional(),
   maxBitrateMbps: z.number().optional(),
   episodeList: z.enum(episodeLists).optional(),
+  convertMovTextSubtitles: z.boolean().optional(),
+  preferredSubtitleLanguages: z.string().optional(),
+  showAllSubtitlesWhenNoneMatch: z.boolean().optional(),
+  maxSubtitles: z.number().optional(),
   selectedLibraries: z.array(z.string()).optional(),
   catalogSortOrders: z
     .array(

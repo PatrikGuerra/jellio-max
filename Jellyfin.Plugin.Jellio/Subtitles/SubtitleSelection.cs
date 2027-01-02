@@ -13,8 +13,9 @@ internal static class SubtitleSelection
 {
     private static readonly ISubtitleSource[] Sources = [new EmbeddedTextSubtitles(), new ExternalTextSubtitles()];
 
-    public static SubtitleOutcome For(SubtitleRequest request)
+    public static SubtitleOutcome For(SubtitleRequest request, SubtitlePreferences? preferences = null)
     {
+        preferences ??= SubtitlePreferences.Default;
         if (request.Versions.Count == 0)
         {
             return new SubtitleOutcome.TitleNotInLibrary();
@@ -30,7 +31,7 @@ internal static class SubtitleSelection
 
         var deliverable = Sources
             .SelectMany(source => source.TracksIn(playingVersion.Source))
-            .SelectMany(stream => SubtitleFormats.ToDeliver(stream.Codec) is { } format
+            .SelectMany(stream => SubtitleFormats.ToDeliver(stream.Codec, preferences.ConvertMovText) is { } format
                 ? [new DeliverableStream(stream, format)]
                 : Array.Empty<DeliverableStream>())
             .OrderBy(candidate => TrackRanks.Of(candidate.Stream))
@@ -41,9 +42,10 @@ internal static class SubtitleSelection
             return new SubtitleOutcome.NoUsableTracks(Skipped: playingVersion.Source.MediaStreams.Count(stream => stream.Type == MediaStreamType.Subtitle));
         }
 
-        var labels = SubtitleLabels.For(deliverable.Select(candidate => candidate.Stream).ToList());
+        var offered = preferences.Apply(deliverable, candidate => SubtitleLanguages.Of(candidate.Stream));
+        var labels = SubtitleLabels.For(offered.Select(candidate => candidate.Stream).ToList());
         var fonts = FontAttachments.In(playingVersion.Source);
-        return new SubtitleOutcome.Offered(deliverable
+        return new SubtitleOutcome.Offered(offered
             .Select(candidate => ToTrack(playingVersion, candidate, labels[candidate.Stream.Index], fonts))
             .ToList());
     }

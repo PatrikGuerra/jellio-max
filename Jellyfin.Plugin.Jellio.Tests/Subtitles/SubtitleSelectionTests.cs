@@ -102,8 +102,23 @@ public class SubtitleSelectionTests
         Assert.Equal(["SUBRIP #1", "SUBRIP #2"], offered.Tracks.Select(offeredTrack => offeredTrack.Label));
     }
 
+    [Fact]
+    public void MovTextTrack_IsOfferedAsSrt_UnlessTheConversionIsOff()
+    {
+        var source = MediaSourceFixture.Load("subtitles-sample-720p");
+        var track = source.MediaStreams.Single(stream => stream.Type == MediaStreamType.Subtitle);
+        track.Codec = "mov_text";
+        track.IsExternal = true;
+
+        var offered = Assert.IsType<SubtitleOutcome.Offered>(OfferedFor(source));
+        Assert.Equal("Srt", Assert.Single(offered.Tracks).Format.ToString());
+
+        var request = new SubtitleRequest([new TitleVersion(Guid.NewGuid(), source)], new PlayingFile(Path.GetFileName(source.Path)!, source.Size!.Value));
+        Assert.IsType<SubtitleOutcome.NoUsableTracks>(SubtitleSelection.For(request, SubtitlePreferences.Default with { ConvertMovText = false }));
+    }
+
     [Theory]
-    [InlineData("mov_text")]
+    [InlineData("hdmv_pgs_subtitle")]
     [InlineData(null)]
     public void TrackOutsideTheDeliveredFormats_IsSkipped(string? codec)
     {
