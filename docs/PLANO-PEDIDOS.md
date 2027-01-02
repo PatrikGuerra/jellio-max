@@ -24,7 +24,7 @@ Uma branch por item, cada uma sobre a anterior, com testes. Mesma regra da fase 
 
 | # | Item | Esforço | Risco |
 |---|---|---|---|
-| 1 | Legendas `mov_text` (#36) | pequeno | médio: a 1ª conversão demora |
+| 1 | Legendas: `mov_text` e legendas preferidas (#36) | médio | médio: a 1ª conversão demora |
 | 2 | Biblioteca mista (#40) | médio | médio: muda o manifesto |
 | 3 | Episódio com 2 números (#38) | pequeno | baixo |
 | 4 | Menos streams / áudio preferido (#39) | médio | baixo |
@@ -32,15 +32,75 @@ Uma branch por item, cada uma sobre a anterior, com testes. Mesma regra da fase 
 | 6 | Perfil do Radarr/Sonarr pelo Jellyseerr (#35) | grande | médio: depende da API do Jellyseerr |
 | 7 | Testes de player e `notWebReady` (#16, #21, #17) | médio | decide o padrão |
 
-Os itens 1 a 5 não dependem uns dos outros. O item 7 deve vir antes de mexer no padrão.
+Os itens 2, 3 e 5 não dependem de nenhum outro. O item 4 usa os apelidos de idioma do item 1, então vem depois dele. O item 7 deve vir antes de mexer no padrão.
 
-## 1. Legendas `mov_text` (#36)
+## 1. Legendas: `mov_text` e legendas preferidas (#36)
 
-- **Problema:** `Subtitles/SubtitleFormats.cs` só entrega `subrip`, `webvtt`, `ass` e `ssa`. Faixas `mov_text` de MP4 ficam fora da lista.
-- **Mudança:** mapear `mov_text` para `SubtitleFormat.Srt`. O Jellyfin converte quando a URL pede `Stream.srt`.
-- **Teste:** unitário em `SubtitleFormats`. Real: um MP4 com `mov_text` no Pi.
-- **Risco:** a 1ª conversão de um arquivo grande levou 44 s no relato da issue. O Stremio pode desistir antes. Medir no Pi.
-  Se for lento: limitar o número de faixas `mov_text` entregues (o exemplo tem 41) e entregar só as dos idiomas preferidos.
+### Como funciona hoje
+
+1. O Stremio pergunta ao addon quais legendas existem para o vídeo.
+2. `Subtitles/EmbeddedTextSubtitles.cs` lista as faixas de texto do arquivo. `Subtitles/SubtitleFormats.cs` diz em que formato entregar cada uma.
+3. Para cada faixa aceita, o plugin monta a URL do Jellyfin `/Videos/{id}/{fonte}/Subtitles/{faixa}/0/Stream.srt`, e o Stremio baixa por ela.
+
+### Problema
+
+`SubtitleFormats.ToDeliver` só entrega `subrip`/`srt`, `webvtt`/`vtt`, `ass` e `ssa`. Uma faixa `mov_text` (legenda de MP4) cai em `_ => null` e some. O exemplo da issue é um filme com 41 faixas `mov_text`, e o plugin devolve `{"subtitles":[]}`.
+
+### Mudança 1: aceitar `mov_text`
+
+- Mapear `mov_text` para `SubtitleFormat.Srt`. O Jellyfin converte sozinho quando a URL pede `Stream.srt`. O autor da issue já testou isso à mão.
+- Uma opção liga e desliga essa conversão (ver as configurações).
+
+### Mudança 2: legendas preferidas
+
+O `mov_text` é o caso extremo, mas qualquer arquivo com muitas legendas enche a lista do Stremio. Um filtro por idioma resolve as duas coisas: a lista fica curta e poucas conversões lentas acontecem.
+
+**Configurações novas** (tela: seção **Streams**, bloco "Legendas"):
+
+| Configuração | Tipo | Padrão |
+|---|---|---|
+| Converter legendas de MP4 (`mov_text`) | ligado/desligado | ligado |
+| Idiomas de legenda preferidos | lista de códigos (`por`, `eng`...) | vazia (todos) |
+| Se nenhum idioma combinar | mostrar todas / mostrar nenhuma | mostrar todas |
+| Máximo de legendas por vídeo | número | 0 (sem limite) |
+
+Com a lista vazia nada muda para quem já usa.
+
+**Regras:**
+- Vale para todos os codecs, não só `mov_text`.
+- A ordem da lista de idiomas é a ordem das legendas no Stremio. Os idiomas preferidos vêm primeiro, na ordem digitada. O resto vem depois, se "mostrar todas" estiver valendo.
+- O limite máximo corta depois da ordenação.
+- O campo é separado do idioma de áudio do item 4. Quem vê em inglês com legenda em português tem idiomas diferentes.
+
+**Códigos de idioma:**
+- O Jellyfin e o Stremio usam ISO de 3 letras (`por`, `eng`).
+- `Subtitles/SubtitleLanguages.cs` hoje só devolve o código da faixa, ou `und`. Não há apelidos.
+- Criar um apelido simples: `pt`, `pt-BR` e `por` valem o mesmo, e `en` e `eng` também. A lista pequena fica num só lugar, e o item 4 usa o mesmo.
+
+**Onde muda no código:**
+- `Configuration/PluginConfiguration.cs`, `Models/ConfigResponse.cs`, `Models/SaveConfigRequest.cs` e a tela (`jellio-web`, um campo novo). Mesmo caminho dos itens da fase 3.
+- O filtro e a ordem entram onde `SubtitleSelection.cs` e `TrackRanks.cs` escolhem as faixas.
+
+### Testes
+
+- **Unitários:**
+  - `mov_text` devolve SRT, e um codec desconhecido continua sem entrega.
+  - Filtro por idioma, ordem, limite máximo.
+  - "Nenhum idioma combina" com as duas opções.
+  - Os apelidos `pt`, `pt-BR` e `por`.
+- **Web:** `serverConfig.spec.ts` com os 4 campos novos e seus padrões.
+- **Real, no Pi:** um MP4 com `mov_text`.
+  1. Com a lista vazia: devolve todas as faixas.
+  2. Com `por,eng`: a lista cai para poucas, com `por` primeiro.
+  3. Medir o tempo da 1ª e da 2ª chamada da URL de uma legenda.
+  4. Abrir no Stremio e escolher a legenda.
+
+### Riscos
+
+- **Tempo da primeira conversão:** o Jellyfin lê o arquivo inteiro para tirar a faixa. Na issue, um MP4 de 2160p levou 44 s na 1ª vez e foi rápido depois. O Stremio pode desistir antes. Só medindo no Pi se sabe. Se for lento, o limite máximo e os idiomas preferidos reduzem o problema, mas não o eliminam.
+- **Código de idioma errado:** um idioma mal digitado deixaria a lista vazia. Por isso o padrão de "nenhum combina" é mostrar todas, e a tela lista os códigos aceitos.
+- **Legenda de imagem (PGS, VobSub):** o Jellyfin só converte texto. Essas ficam só no arquivo original, pelo player.
+- **`mov_text` com estilo:** vira SRT simples.
 
 ## 2. Biblioteca mista (#40)
 
@@ -70,7 +130,8 @@ Os itens 1 a 5 não dependem uns dos outros. O item 7 deve vir antes de mexer no
   - Uma por faixa de áudio (padrão de hoje).
   - Só as faixas dos idiomas preferidos. Se nenhuma combinar, cai para a faixa padrão do arquivo.
   - Uma só, com a faixa padrão.
-- **Config:** `AudioEntries` (enum) e `PreferredAudioLanguages` (lista de códigos ISO, como `eng`, `por`). Campo de texto na seção **Streams**.
+- **Config:** `AudioEntries` (enum) e `PreferredAudioLanguages` (lista de códigos ISO, como `eng`, `por`). Campo de texto na seção **Streams**, ao lado do bloco "Legendas" do item 1.
+- **Reaproveita o item 1:** os apelidos de idioma (`pt`, `pt-BR`, `por`) e o tratamento de lista vazia e de "nenhum combina" ficam no mesmo código. O item 1 deve vir antes.
 - **Teste:** unitário em `AudioTrackSelection` com 4 faixas (o caso da issue).
 - **Risco:** o arquivo original (PR #41) não é afetado, ele já é um só.
 
