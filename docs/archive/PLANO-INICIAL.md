@@ -1,3 +1,5 @@
+> **Arquivado.** Este é o plano da criação do fork. As fases 0 a 5 estão concluídas (v1.0.0). O plano vivo é docs/PLANO-PEDIDOS.md.
+
 # Plano: fork próprio do Jellio++ (renomear, manter o PR #41, trazer o melhor dos outros)
 
 ## O que é este projeto

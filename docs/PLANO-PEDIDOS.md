@@ -33,7 +33,7 @@ Regra para os próximos: comentar só depois de existir uma release com o recurs
 
 ## Ordem de trabalho
 
-Uma branch por item, cada uma sobre a anterior, com testes. Mesma regra da fase 3 do `docs/PLANO.md`.
+Uma branch por item, cada uma sobre a anterior, com testes. Mesma regra da fase 3 do `docs/archive/PLANO-INICIAL.md`.
 
 | # | Item | Esforço | Situação |
 |---|---|---|---|
