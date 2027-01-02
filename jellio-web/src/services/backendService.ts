@@ -20,7 +20,8 @@ const serverInfoResponseSchema = z.object({
     z.object({
       Name: z.string(),
       Id: z.string(),
-      CollectionType: z.string(),
+      // A library with mixed movies and series has no content type.
+      CollectionType: z.string().nullish(),
     }),
   ),
 });
@@ -41,7 +42,7 @@ export const getServerInfo = async ({
     libraries: response.libraries.map((library) => ({
       name: library.Name,
       key: library.Id,
-      type: library.CollectionType,
+      type: library.CollectionType ?? 'mixed',
     })),
   };
 };

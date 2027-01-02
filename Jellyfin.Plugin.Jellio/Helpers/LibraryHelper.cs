@@ -1,3 +1,4 @@
+using Jellyfin.Plugin.Jellio.Catalogs;
 using System;
 using Jellyfin.Data.Enums;
 using MediaBrowser.Controller.Dto;
@@ -48,12 +49,10 @@ public static class LibraryHelper
 
             var dtoOptions = new DtoOptions(false);
             var dtos = Array.ConvertAll(folders, i => dtoService.GetBaseItemDto(i, dtoOptions, user));
-            // Only return TV and Movie collection folders
+            // Only return movie, TV and mixed (no content type) collection folders
             return Array.FindAll(
                 dtos,
-                dto =>
-                    dto.Type is BaseItemKind.CollectionFolder
-                    && dto.CollectionType is CollectionType.tvshows or CollectionType.movies
+                dto => dto.Type is BaseItemKind.CollectionFolder && CatalogTypes.IsCatalogLibrary(dto.CollectionType)
             );
         }
         catch (ArgumentException)

@@ -257,25 +257,18 @@ public class AddonController : ControllerBase
             return NotFound();
         }
 
-        var catalogs = userLibraries.Select(lib =>
+        // A library with both movies and series gives two catalogs with the same id and a different type, which Stremio accepts.
+        var catalogs = userLibraries.SelectMany(lib => CatalogTypes.For(lib.CollectionType).Select(catalogType => new
         {
-            return new
+            type = catalogType.ToString().ToLowerInvariant(),
+            id = lib.Id.ToString(),
+            name = $"{lib.Name} | {config.ServerName}",
+            extra = new[]
             {
-                type = lib.CollectionType switch
-                {
-                    CollectionType.movies => "movie",
-                    CollectionType.tvshows => "series",
-                    _ => null,
-                },
-                id = lib.Id.ToString(),
-                name = $"{lib.Name} | {config.ServerName}",
-                extra = new[]
-                {
-                    new { name = "skip", isRequired = false },
-                    new { name = "search", isRequired = false },
-                },
-            };
-        });
+                new { name = "skip", isRequired = false },
+                new { name = "search", isRequired = false },
+            },
+        }));
 
         var catalogNames = userLibraries.Select(l => l.Name).ToList();
         var descriptionText = $"Play movies and series from {config.ServerName}: {string.Join(", ", catalogNames)}";
@@ -324,7 +317,7 @@ public class AddonController : ControllerBase
     {
         var userLibraries = LibraryHelper.GetUserLibraries(user.Id, _userManager, _userViewManager, _dtoService);
         var catalogLibrary = Array.Find(userLibraries, l => l.Id == catalogId);
-        if (catalogLibrary == null)
+        if (catalogLibrary == null || !CatalogTypes.For(catalogLibrary.CollectionType).Contains(stremioType))
         {
             return NotFound();
         }
@@ -358,7 +351,7 @@ public class AddonController : ControllerBase
         var query = new InternalItemsQuery(user)
         {
             Recursive = true, // need this for search to work
-            IncludeItemTypes = [BaseItemKind.Movie, BaseItemKind.Series],
+            IncludeItemTypes = [CatalogTypes.ItemKind(stremioType)],
             Limit = 100,
             StartIndex = startIndex,
             OrderBy = CatalogOrdering.For(config.CatalogSortOrders.GetValueOrDefault(catalogId, CatalogSortOrder.Name), stremioType),

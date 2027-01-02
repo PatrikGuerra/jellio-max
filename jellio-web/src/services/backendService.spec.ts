@@ -40,6 +40,34 @@ describe('getServerInfo', () => {
   );
 });
 
+describe('getServerInfo with a mixed library', () => {
+  it(
+    'should accept a library without a content type',
+    withMockedFetch({
+      status: 200,
+      headers: { 'content-type': 'application/json' },
+      body: {
+        name: 'Home Jellyfin',
+        libraries: [
+          { Name: 'Mixed', Id: 'aabbccdd11223344eeff00112233aabb' },
+          {
+            Name: 'Other',
+            Id: '11223344556677889900aabbccddeeff',
+            CollectionType: null,
+          },
+        ],
+      },
+    })(async () => {
+      const info = await getServerInfo({ token: 'tk' });
+
+      expect(info.libraries.map((library) => library.type)).toEqual([
+        'mixed',
+        'mixed',
+      ]);
+    }),
+  );
+});
+
 describe('getConfigFromServer', () => {
   it(
     'should read the catalog sort orders',
