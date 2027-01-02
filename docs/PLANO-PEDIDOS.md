@@ -9,9 +9,9 @@ Este plano diz o que falta no Jellio Max (v1.0.1) para cobrir cada pedido. Nada 
 |---|---|
 | PR #41 arquivo original | feito |
 | Issue #12 transcodifica o que a TV toca | feito (arquivo original, "Never transcode") |
-| Issue #38 lista de episódios do Jellyfin | feito em parte (opção "Episode list"); falta arquivo com 2 episódios |
+| Issue #38 lista de episódios do Jellyfin | feito (opção "Episode list" e arquivo com 2 episódios, v1.1.0) |
 | PR #21 e PR #17 direct play | feito em parte (é opção, não é o padrão) |
-| PR #14 HDR e descrição do direct play | feito em parte (falta a descrição com codec e HDR) |
+| PR #14 HDR e descrição do direct play | feito em parte (descrição com codec, HDR e bitrate, v1.1.0; falta o aviso nas entradas HLS) |
 | Issue #16 Nuvio TV | não testado |
 | Issue #36 legendas `mov_text` | falta |
 | Issue #40 tela em branco com biblioteca mista | falta |
@@ -26,9 +26,9 @@ Uma branch por item, cada uma sobre a anterior, com testes. Mesma regra da fase 
 |---|---|---|---|
 | 1 | Legendas: `mov_text` e legendas preferidas (#36) | médio | médio: a 1ª conversão demora |
 | 2 | Biblioteca mista (#40) | médio | médio: muda o manifesto |
-| 3 | Episódio com 2 números (#38) | pequeno | baixo |
+| 3 | Episódio com 2 números (#38) | pequeno | baixo. **Feito em v1.1.0.** A lista de episódios do modo Jellyfin continua com 1 linha por arquivo. |
 | 4 | Menos streams / áudio preferido (#39) | médio | baixo |
-| 5 | Descrição e HDR no arquivo original (#14) | pequeno | baixo |
+| 5 | Descrição e HDR no arquivo original (#14) | pequeno | baixo. **Feito em v1.1.0**, sem o sufixo "(SDR)" nas entradas HLS: não consegui provar quando o Jellyfin converte o HDR. |
 | 6 | Perfil do Radarr/Sonarr pelo Jellyseerr (#35) | grande | médio: depende da API do Jellyseerr |
 | 7 | Testes de player e `notWebReady` (#16, #21, #17) | médio | decide o padrão |
 

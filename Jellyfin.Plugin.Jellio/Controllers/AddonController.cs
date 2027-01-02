@@ -224,7 +224,7 @@ public class AddonController : ControllerBase
                     {
                         Url = streamUrl,
                         Name = "Jellio Max",
-                        Description = isMultiMediaSource ? $"Original file · {source.Name}" : "Original file · all audio and subtitle tracks",
+                        Description = StreamLabelFormatter.OriginalFile(source, isMultiMediaSource),
                         BehaviorHints = new BehaviorHintsDto
                         {
                             Filename = string.IsNullOrEmpty(source.Path) ? null : Path.GetFileName(source.Path),
@@ -237,7 +237,7 @@ public class AddonController : ControllerBase
 
                 var entries = EntryStreams.ForSource(source);
                 var mode = Plugin.Instance?.Configuration.DeliveryMode ?? DeliveryMode.HlsOnly;
-                LogBuffer.AddLog($"[Stream] Source \"{source.Name}\": {entries.Count} stream entry(ies), delivery mode {mode}", LogLevel.Info);
+                LogBuffer.AddLog($"[Stream] Source \"{source.Name}\": {entries.Count} stream entry(ies), delivery mode {mode}, video {entries.FirstOrDefault()?.Video?.Codec ?? "none"} {entries.FirstOrDefault()?.Video?.VideoRangeType}", LogLevel.Info);
                 var hlsEntries = mode == DeliveryMode.DirectOnly ? Enumerable.Empty<StreamDto>() : entries.Select(BuildEntry);
                 return mode == DeliveryMode.HlsOnly ? hlsEntries : hlsEntries.Prepend(BuildOriginalFileEntry());
             });

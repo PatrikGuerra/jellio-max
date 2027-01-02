@@ -25,12 +25,12 @@ Other forks this one took ideas from (no code was copied, each feature was rewri
 - **Cross-Platform** - Works on all Stremio-supported devices (Windows, macOS, Linux, Android, iOS)
 - **Jellyseerr Integration** - Optional integration with Jellyseerr for content requests
 - **Multiple Formats** - Supports various video codecs and quality options.
-- **Original File Stream** - Optional stream with the untouched file, so the player can switch audio and subtitle tracks
+- **Original File Stream** - Optional stream with the untouched file, so the player can switch audio and subtitle tracks. Its description shows the codec, resolution, HDR type and bitrate, for example `HEVC · 2160p · HDR10 · 45 Mbps`
 - **Stream Delivery Modes** - HLS only, original file + HLS, or original file only
 - **Transcoding Control** - Adaptive, always or never transcode, for video and audio separately, plus maximum resolution and bitrate for HLS
 - **Catalog Art** - Logos, backgrounds and plain-text descriptions in Stremio
 - **Jellyseerr Status** - Shows whether a request is pending, downloading or available, and never sends the same request twice
-- **Episode Matching** - Finds episodes that IMDb numbers differently from Jellyfin (specials, OVAs), or lists series with Jellyfin's own episode list
+- **Episode Matching** - Finds episodes that IMDb numbers differently from Jellyfin (specials, OVAs), files that hold two episodes ("Episodes 2-3"), or lists series with Jellyfin's own episode list
 
 ## Settings
 

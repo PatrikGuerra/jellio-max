@@ -4,6 +4,7 @@ using System.Linq;
 using Jellyfin.Data.Enums;
 using Jellyfin.Database.Implementations.Entities;
 using MediaBrowser.Controller.Entities;
+using MediaBrowser.Controller.Entities.TV;
 using MediaBrowser.Controller.Library;
 using MediaBrowser.Model.Entities;
 
@@ -34,13 +35,29 @@ public sealed class ItemResolver(ILibraryManager libraryManager)
             return [];
         }
 
-        return libraryManager.GetItemList(new InternalItemsQuery(user)
+        var exact = libraryManager.GetItemList(new InternalItemsQuery(user)
         {
             IncludeItemTypes = [BaseItemKind.Episode],
             AncestorIds = seriesIds,
             ParentIndexNumber = id.Season,
             IndexNumber = id.Episode,
         });
+        if (exact.Count > 0)
+        {
+            return exact;
+        }
+
+        // A file such as "Episodes 2-3" is stored as episode 2 that ends at 3, so episode 3 only matches inside that range.
+        return libraryManager
+            .GetItemList(new InternalItemsQuery(user)
+            {
+                IncludeItemTypes = [BaseItemKind.Episode],
+                AncestorIds = seriesIds,
+                ParentIndexNumber = id.Season,
+            })
+            .OfType<Episode>()
+            .Where(episode => EpisodeNumbers.Covers(episode.IndexNumber, episode.IndexNumberEnd, id.Episode))
+            .ToList<BaseItem>();
     }
 
     /// <summary>
