@@ -9,6 +9,14 @@
         "imageUrl":  "",
         "versions":  [
                          {
+                             "version":  "1.1.0.0",
+                             "changelog":  "Two small additions, both asked for in upstream issues. Update from v1.0.1.\n\n- **Files with two episodes.** A file named \"Episodes 2-3\" now answers for episode 3 as well as episode 2. Before, asking for episode 3 found nothing. ([upstream #38](https://github.com/wujekbogdan/jellio-plus-plus/issues/38))\n- **A description on the \"Original file\" entry.** It now shows what the file is, for example `HEVC · 2160p · HDR10 · 45 Mbps`, and how many audio and subtitle tracks it has. The log line of each source also tells the video codec and HDR type. (related to [upstream #12](https://github.com/wujekbogdan/jellio-plus-plus/issues/12) and [PR #14](https://github.com/wujekbogdan/jellio-plus-plus/pull/14))\n\nRequires Jellyfin 12.\n",
+                             "targetAbi":  "12.0.0.0",
+                             "sourceUrl":  "https://github.com/PatrikGuerra/jellio-max/releases/download/v1.1.0/jellio-max_1.1.0.0.zip",
+                             "checksum":  "d9e4f7e0e72cdb2b8f86d3769da54f36",
+                             "timestamp":  "2027-01-02T02:52:27Z"
+                         },
+                         {
                              "version":  "1.0.1.0",
                              "changelog":  "Security fixes. Update from v1.0.0.\n\n- **Jellyseerr API key:** the first 8 characters of the key were written to the log page. They are not any more.\n- **Jellyfin access token:** stream URLs in the log page carried the user\u0027s access token (`ApiKey=...`). The log now shows `ApiKey=***`, for every message.\n- The link to GitHub on the settings page points to the renamed repository.\n\nIf you ran v1.0.0, restart Jellyfin to clear the old log entries, which are kept only in memory.\n",
                              "targetAbi":  "12.0.0.0",
